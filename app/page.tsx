@@ -1,12 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
 import Calculadora from "@/components/Calculadora";
 import Cotizador from "@/components/Cotizador";
+import Demo from "@/components/Demo";
 import { MobileBar, Spotlight, WhatsAppFab } from "@/components/Extras";
 import Hero from "@/components/Hero";
 import Icon from "@/components/Icon";
 import Motion from "@/components/Motion";
 import Segmentos from "@/components/Segmentos";
-import { SOCIOS, linkWhatsApp } from "@/components/contacto";
+import { CUPOS, MES_CUPOS } from "@/components/contacto";
 
 const CASOS = [
   {
@@ -38,20 +39,13 @@ const CASOS = [
 const PASOS = [
   ["Diagnóstico gratis", "Vemos cómo trabajas y dónde pierdes tiempo."],
   ["Prototipo en 48 h", "Lo tocas en tu celular antes de pagar el desarrollo."],
-  ["Precio cerrado", "Alcance, plazo y valor fijo. 50 % al partir."],
+  ["Precio cerrado", "Alcance, plazo y valor fijo, sin sorpresas."],
   ["Entrega y capacitación", "Cargamos tus datos y enseñamos a tu equipo."],
   ["Soporte mensual", "Respaldos, arreglos y mejoras."],
 ];
 
-const PRECIOS = [
-  { n: "Landing para pyme", p: "$150.000", s: "Soporte desde $15.000/mes", i: ["Diseño a tu marca", "WhatsApp y mapa", "Lista en 1 semana"] },
-  { n: "Portal de postulación", p: "$250.000", s: "Soporte desde $30.000/mes", i: ["Datos, tallas, CV y cédula", "Todo llega ordenado a RR.HH.", "Desde el celular"] },
-  { n: "Control de pañol", p: "$600.000", s: "Soporte desde $60.000/mes", i: ["Herramientas y EPP", "Perfiles y alertas", "Sin cobro por usuario"], hot: true },
-  { n: "OT y plan preventivo", p: "$900.000", s: "Soporte desde $80.000/mes", i: ["Órdenes con fotos y firma", "Mantención agendada", "Historial por equipo"] },
-];
-
 const FAQ = [
-  ["¿Los precios incluyen IVA?", "No. Son valores netos desde; el precio final queda cerrado después del diagnóstico."],
+  ["¿Cuánto cuesta?", "Depende de lo que necesites. Después del diagnóstico gratis te damos un precio cerrado, sin cobro por usuario y sin sorpresas."],
   ["¿Cuánto se demoran?", "Una landing, una semana. Una app como la de pañol, entre 3 y 6 semanas. Siempre ves un prototipo en 48 horas."],
   ["¿Cobran por usuario?", "No. Pagas el desarrollo y un soporte mensual fijo, tengas 5 o 500 usuarios."],
   ["¿De quién son el código y los datos?", "Tuyos. Dominios y servicios quedan a nombre de tu empresa."],
@@ -65,6 +59,8 @@ export default function Home() {
       <Spotlight />
       <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
 
+      <div className="offer"><span className="cupos"><i /> {CUPOS} cupos</span> <span><strong>Diagnóstico gratis</strong><span className="o-long"> para empresas que nos escriban</span> en {MES_CUPOS}.</span> <a href="#cotizar">Pedir el mío</a></div>
+
       <nav className="nav">
         <div className="wrap nav-in">
           <a href="#inicio" aria-label="MAJA, inicio"><img src="/maja-logo.svg" alt="MAJA" width={74} height={32} style={{ height: 32, width: "auto" }} /></a>
@@ -72,7 +68,7 @@ export default function Home() {
             <a className="nl" href="#servicios">Servicios</a>
             <a className="nl" href="#calculadora">Calculadora</a>
             <a className="nl" href="#casos">Casos</a>
-            <a className="nl" href="#precios">Precios</a>
+            <a className="nl" href="#demo">Demo</a>
             <a className="btn btn-primary btn-sm" href="#cotizar">Cotizar</a>
           </div>
         </div>
@@ -127,25 +123,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" id="precios" data-reveal="">
-        <div className="wrap">
-          <p className="eyebrow">Precios de referencia</p>
-          <h2 className="h2">Precio cerrado, sin sorpresas</h2>
-          <p className="lead">Valores netos desde. 50 % al aprobar y 50 % contra entrega.</p>
-          <div className="prices">
-            {PRECIOS.map((x) => (
-              <div className={`price${x.hot ? " hot" : ""}`} key={x.n}>
-                {x.hot && <span className="pill pill-cyan" style={{ alignSelf: "flex-start" }}>Más pedido</span>}
-                <p style={{ color: "var(--muted)" }}>{x.n}</p>
-                <p className="amt">{x.p}</p>
-                <p className="sub">{x.s}</p>
-                <ul>{x.i.map((it) => <li key={it}><Icon name="check" size={16} />{it}</li>)}</ul>
-                <a className={`btn ${x.hot ? "btn-primary" : "btn-ghost"} btn-sm`} href={linkWhatsApp(SOCIOS[0].wa, SOCIOS[0].corto, `Me interesa: ${x.n}`)} target="_blank" rel="noopener noreferrer">Cotizar este</a>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Demo />
 
       <section className="section band" id="equipo" data-reveal="">
         <div className="wrap">

@@ -5,6 +5,10 @@ export const SOCIOS = [
 
 export const CORREO = "majaspaiqq@gmail.com";
 
+/** Cupos de diagnóstico gratis que se muestran en la web. Actualízalo a mano para que siempre sea real. */
+export const CUPOS = 5;
+export const MES_CUPOS = "diciembre";
+
 export function linkWhatsApp(wa: string, corto: string, extra = "") {
   const texto = `Hola ${corto}, vengo de la web de MAJA y quiero cotizar${extra ? `. ${extra}` : ""}`;
   return `https://wa.me/${wa}?text=${encodeURIComponent(texto)}`;

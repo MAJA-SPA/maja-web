@@ -24,8 +24,7 @@ export default function Calculadora() {
 
   const mensual = perdidas * valor + horas * 4.3 * costoHora;
   const anual = mensual * 12;
-  const inversion = 600000;
-  const meses = mensual > 0 ? Math.max(1, Math.ceil(inversion / mensual)) : null;
+  const recuperable = mensual * 0.5;
 
   return (
     <section className="section" id="calculadora" data-reveal="">
@@ -44,10 +43,10 @@ export default function Calculadora() {
             <p className="small">Pierdes aproximadamente</p>
             <p className="big grad-text" aria-live="polite">{clp(mensual)}<span style={{ fontSize: 18, color: "var(--muted)", WebkitTextFillColor: "var(--muted)" }}> /mes</span></p>
             <p style={{ color: "var(--muted)" }}>Son <strong style={{ color: "var(--text)" }}>{clp(anual)}</strong> al año.</p>
-            {meses && (
+            {recuperable > 0 && (
               <p style={{ marginTop: 14, display: "flex", gap: 10, alignItems: "flex-start" }}>
                 <span className="ico" style={{ width: 36, height: 36 }}><Icon name="chart" size={18} /></span>
-                <span>Una app de control de pañol (desde {clp(inversion)}) se pagaría en <strong style={{ color: "var(--cyan)" }}>{meses} {meses === 1 ? "mes" : "meses"}</strong>.</span>
+                <span>Si una app te ayuda a recuperar solo la mitad, son <strong style={{ color: "var(--cyan)" }}>{clp(recuperable)} al mes</strong> de vuelta para tu empresa.</span>
               </p>
             )}
             <a href="#cotizar" className="btn btn-primary" style={{ marginTop: 18 }}>Quiero dejar de perder <Icon name="arrow" size={18} /></a>
