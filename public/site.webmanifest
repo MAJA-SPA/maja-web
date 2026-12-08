@@ -1,0 +1,13 @@
+{
+  "name": "MAJA",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#0B0F17",
+  "background_color": "#0B0F17",
+  "display": "standalone"
+}
