@@ -7,7 +7,7 @@ import Hero from "@/components/Hero";
 import Icon from "@/components/Icon";
 import Motion from "@/components/Motion";
 import Segmentos from "@/components/Segmentos";
-import { CUPOS, MES_CUPOS } from "@/components/contacto";
+import { CUPOS, MES_CUPOS, SOCIOS, linkWhatsApp } from "@/components/contacto";
 
 const CASOS = [
   {
@@ -36,6 +36,13 @@ const CASOS = [
   },
 ];
 
+const TESIS = [
+  { icon: "clipboard", t: "Metodología y estructura", d: "Definición del problema, objetivos, marco teórico y diseño metodológico alineados con las exigencias de tu carrera e institución.", ej: "Revisión de avances por capítulo" },
+  { icon: "phone", t: "Asesoría en desarrollo de software", d: "Acompañamiento técnico en el diseño e implementación de la app, plataforma web o base de datos que propone tu proyecto, y en su documentación.", ej: "Arquitectura, pruebas y manual técnico" },
+  { icon: "chart", t: "Análisis de datos e indicadores", d: "Procesamiento de encuestas y mediciones, análisis estadístico e indicadores técnicos como confiabilidad, costos y KPI, con gráficos listos para el informe.", ej: "Excel, Python y dashboards" },
+  { icon: "check", t: "Redacción, formato y defensa", d: "Revisión de redacción y coherencia, citación en normas APA, formato institucional y preparación de la presentación ante la comisión.", ej: "Simulacro de defensa" },
+];
+
 const PASOS = [
   ["Diagnóstico gratis", "Vemos cómo trabajas y dónde pierdes tiempo."],
   ["Prototipo en 48 h", "Lo tocas en tu celular antes de pagar el desarrollo."],
@@ -49,6 +56,7 @@ const FAQ = [
   ["¿Cuánto se demoran?", "Una landing, una semana. Una app como la de pañol, entre 3 y 6 semanas. Siempre ves un prototipo en 48 horas."],
   ["¿Cobran por usuario?", "No. Pagas el desarrollo y un soporte mensual fijo, tengas 5 o 500 usuarios."],
   ["¿De quién son el código y los datos?", "Tuyos. Dominios y servicios quedan a nombre de tu empresa."],
+  ["¿Hacen asesoría de tesis?", "Sí. Asesoramos tesis y proyectos de título en metodología, desarrollo de software, análisis de datos, formato y preparación de la defensa. Armamos un plan a la medida de cada estudiante; la autoría siempre es del estudiante."],
   ["¿Trabajan fuera de Iquique?", "Sí, en todo Chile: en línea y con visitas a terreno cuando el proyecto lo pide."],
 ];
 
@@ -69,6 +77,7 @@ export default function Home() {
             <a className="nl" href="#calculadora">Calculadora</a>
             <a className="nl" href="#casos">Casos</a>
             <a className="nl" href="#demo">Demo</a>
+            <a className="nl" href="#tesis">Tesis</a>
             <a className="btn btn-primary btn-sm" href="#cotizar">Cotizar</a>
           </div>
         </div>
@@ -107,6 +116,28 @@ export default function Home() {
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section band" id="tesis" data-reveal="">
+        <div className="wrap">
+          <p className="eyebrow">Asesoría académica</p>
+          <h2 className="h2">Asesoría de tesis y proyectos de título</h2>
+          <p className="lead">Acompañamos a estudiantes universitarios y técnicos durante todo el desarrollo de su tesis, con un plan de trabajo a la medida de cada proyecto, para que llegues a la entrega y a la defensa con un trabajo sólido.</p>
+          <div className="cards" style={{ marginTop: 32 }}>
+            {TESIS.map((c, i) => (
+              <div className="card" key={c.t} style={{ animationDelay: `${i * 60}ms` }}>
+                <span className="ico"><Icon name={c.icon} /></span>
+                <h4>{c.t}</h4>
+                <p>{c.d}</p>
+                <p className="ej">{c.ej}</p>
+              </div>
+            ))}
+          </div>
+          <p className="lead" style={{ maxWidth: 760 }}>Acompañamiento, no reemplazo: la autoría es tuya. Nuestro rol es guiarte y elevar la calidad técnica de tu trabajo.</p>
+          <div style={{ marginTop: 22 }}>
+            <a className="btn btn-primary" href={linkWhatsApp(SOCIOS[0].wa, SOCIOS[0].corto, "Quiero asesoría para mi tesis")} target="_blank" rel="noopener noreferrer">Pedir asesoría por WhatsApp</a>
           </div>
         </div>
       </section>
