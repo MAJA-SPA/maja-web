@@ -7,6 +7,7 @@ import Hero from "@/components/Hero";
 import Icon from "@/components/Icon";
 import Motion from "@/components/Motion";
 import Segmentos from "@/components/Segmentos";
+import Vitrina from "@/components/Vitrina";
 import { CUPOS, MES_CUPOS, SOCIOS, linkWhatsApp } from "@/components/contacto";
 
 const CASOS = [
@@ -76,6 +77,7 @@ export default function Home() {
             <a className="nl" href="#servicios">Servicios</a>
             <a className="nl" href="#calculadora">Calculadora</a>
             <a className="nl" href="#casos">Casos</a>
+            <a className="nl" href="#calidad">Calidad</a>
             <a className="nl" href="#demo">Demo</a>
             <a className="nl" href="#tesis">Tesis</a>
             <a className="btn btn-primary btn-sm" href="#cotizar">Cotizar</a>
@@ -96,6 +98,8 @@ export default function Home() {
       <Segmentos />
 
       <Calculadora />
+
+      <Vitrina />
 
       <section className="section" id="casos" data-reveal="">
         <div className="wrap">
