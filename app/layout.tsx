@@ -17,7 +17,7 @@ const grotesk = localFont({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://maja-web.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://maja-web-two.vercel.app";
 const description =
   "Apps y páginas web a medida para contratistas mineros, mantenimiento industrial y pymes de todo Chile. Menos papel, menos pérdidas y toda tu operación en el celular.";
 

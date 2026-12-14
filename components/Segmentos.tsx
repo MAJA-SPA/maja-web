@@ -41,6 +41,18 @@ const SEGMENTOS = {
       { icon: "spark", t: "Asistente de ventas 24/7", d: "Responde precios, stock y despacho incluso de noche.", ej: "No pierdes clientes a las 23:00" },
     ],
   },
+  gestion: {
+    tab: "Gestión del negocio",
+    foto: FOTOS.gestion,
+    titulo: "Tu negocio ordenado, sin cuaderno",
+    bajada: "Peluquerías, talleres, centros de estética y servicios: todo en una app.",
+    cards: [
+      { icon: "calendar", t: "Agenda de reservas", d: "Tus clientes reservan hora y pueden dejar un abono.", ej: "Menos horas perdidas por inasistencias" },
+      { icon: "users", t: "Fichas de clientes", d: "Historial, preferencias y datos de contacto de cada cliente.", ej: "Sabes qué se hizo la última vez" },
+      { icon: "chart", t: "Ingresos y egresos", d: "Ventas, gastos y caja del día en un solo lugar.", ej: "Cierre de caja sin calculadora" },
+      { icon: "percent", t: "Comisiones del personal", d: "Cada servicio suma a quien lo hizo, según su porcentaje.", ej: "Pago de comisiones sin discusiones" },
+    ],
+  },
 } as const;
 
 type Key = keyof typeof SEGMENTOS;

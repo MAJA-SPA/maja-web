@@ -8,7 +8,7 @@ import Icon from "@/components/Icon";
 import Motion from "@/components/Motion";
 import Segmentos from "@/components/Segmentos";
 import Vitrina from "@/components/Vitrina";
-import { CUPOS, MES_CUPOS, SOCIOS, linkWhatsApp } from "@/components/contacto";
+import { CUPOS, MES_CUPOS, REDES, SOCIOS, linkWhatsApp } from "@/components/contacto";
 
 const CASOS = [
   {
@@ -168,18 +168,18 @@ export default function Home() {
             <div className="person">
               <span className="avatar">JA</span>
               <div>
-                <span className="role">Socio fundador · Mantenimiento y terreno</span>
+                <span className="role">Socio fundador · Mantenimiento industrial y soluciones para terreno</span>
                 <h4>Jance Aguilera</h4>
-                <p>Ingeniero en Mantenimiento Industrial (INACAP), con formación en IA para empresas en la U. de Chile. Desde 2019 en mantención de planta en faenas como Sierra Gorda, Lomas Bayas y QB2.</p>
+                <p>Estudiante de Ingeniería en Mantenimiento Industrial en INACAP, con formación en IA para empresas en la Universidad de Chile. Desde 2019 trabaja en mantención de planta en faenas mineras como Sierra Gorda, Lomas Bayas y QB2. Actualmente se enfoca en preparar ofertas técnicas y desarrollar apps para terreno que ordenan el trabajo de mantenimiento.</p>
                 <div className="badges"><span className="badge">Mantención de planta</span><span className="badge">Ofertas técnicas</span><span className="badge">Apps para terreno</span></div>
               </div>
             </div>
             <div className="person">
               <span className="avatar">MA</span>
               <div>
-                <span className="role">Socio fundador · Procesos y gestión</span>
+                <span className="role">Socio fundador · Estrategia operacional y automatización</span>
                 <h4>Marcos Andrade</h4>
-                <p>Ingeniero Civil Industrial (Universidad Arturo Prat, Iquique). Optimizó procesos, costos y combustible en la Compañía de Servicios Industriales (CSI). Hoy gestiona licitaciones y automatiza procesos.</p>
+                <p>Ingeniero Civil Industrial de la Universidad Arturo Prat, con experiencia en optimización de operaciones, procesos y costos industriales. Ha impulsado mejoras en eficiencia y consumo de combustible. Actualmente se enfoca en desarrollar licitaciones competitivas, generar ahorros y automatizar procesos para mejorar la productividad empresarial.</p>
                 <div className="badges"><span className="badge">Licitaciones</span><span className="badge">Ahorro de costos</span><span className="badge">Automatización</span></div>
               </div>
             </div>
@@ -202,7 +202,14 @@ export default function Home() {
       <footer className="footer">
         <div className="wrap footer-in">
           <span style={{ display: "flex", alignItems: "center", gap: 12 }}><img src="/maja-logo.svg" alt="MAJA" width={46} height={20} style={{ height: 20, width: "auto" }} /> MAJA · Chile</span>
-          <span>Fotos: Unsplash</span>
+          <span style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
+            {REDES.map((r) => (
+              <a key={r.nombre} href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`${r.nombre} de MAJA (${r.usuario})`} style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "inherit" }}>
+                <Icon name={r.icon} size={18} /> {r.usuario}
+              </a>
+            ))}
+            <span>Fotos: Unsplash</span>
+          </span>
         </div>
       </footer>
 
