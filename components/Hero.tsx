@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
+import PlantaViva from "./PlantaViva";
 import { FOTOS } from "./contacto";
 
 const PANTALLAS = [
@@ -85,6 +86,7 @@ export default function Hero() {
     <header className="hero" id="inicio">
       <div className="hero-bg" style={{ backgroundImage: `url(${FOTOS.hero})` }} />
       <div className="hero-shade" />
+      <PlantaViva />
       <div className="wrap hero-in">
         <div data-hero="">
           <p className="eyebrow">Apps y webs · De Arica a Punta Arenas</p>

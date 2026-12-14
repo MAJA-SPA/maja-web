@@ -1,11 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
 import Calculadora from "@/components/Calculadora";
+import Consola, { BotonConsola } from "@/components/Consola";
 import Cotizador from "@/components/Cotizador";
+import CuadernoApp from "@/components/CuadernoApp";
 import Demo from "@/components/Demo";
 import { MobileBar, Spotlight, WhatsAppFab } from "@/components/Extras";
 import Hero from "@/components/Hero";
 import Icon from "@/components/Icon";
 import Motion from "@/components/Motion";
+import { LogoMaja, PixelRail } from "@/components/Pixel";
 import Segmentos from "@/components/Segmentos";
 import Vitrina from "@/components/Vitrina";
 import { CUPOS, MES_CUPOS, REDES, SOCIOS, linkWhatsApp } from "@/components/contacto";
@@ -72,7 +75,7 @@ export default function Home() {
 
       <nav className="nav">
         <div className="wrap nav-in">
-          <a href="#inicio" aria-label="MAJA, inicio"><img src="/maja-logo.svg" alt="MAJA" width={74} height={32} style={{ height: 32, width: "auto" }} /></a>
+          <a href="#inicio" aria-label="MAJA, inicio"><LogoMaja alto={32} /></a>
           <div className="nav-links">
             <a className="nl" href="#servicios">Servicios</a>
             <a className="nl" href="#calculadora">Calculadora</a>
@@ -80,6 +83,7 @@ export default function Home() {
             <a className="nl" href="#calidad">Calidad</a>
             <a className="nl" href="#demo">Demo</a>
             <a className="nl" href="#tesis">Tesis</a>
+            <BotonConsola />
             <a className="btn btn-primary btn-sm" href="#cotizar">Cotizar</a>
           </div>
         </div>
@@ -94,6 +98,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <CuadernoApp />
 
       <Segmentos />
 
@@ -213,6 +219,8 @@ export default function Home() {
         </div>
       </footer>
 
+      <PixelRail />
+      <Consola />
       <WhatsAppFab />
       <MobileBar />
     </main>
