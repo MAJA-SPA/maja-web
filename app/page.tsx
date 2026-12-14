@@ -170,7 +170,7 @@ export default function Home() {
               <div>
                 <span className="role">Socio fundador · Mantenimiento y terreno</span>
                 <h4>Jance Aguilera</h4>
-                <p>Ingeniero en Mantenimiento Industrial (INACAP), con formación en IA para empresas en la U. de Chile. Desde 2019 en mantención de planta en faenas como Sierra Gorda, Lomas Bayas y QB2.</p>
+                <p>Estudiante de Ingeniería en Mantenimiento Industrial (INACAP), con formación en IA para empresas en la U. de Chile. Desde 2019 en mantención de planta en faenas como Sierra Gorda, Lomas Bayas y QB2.</p>
                 <div className="badges"><span className="badge">Mantención de planta</span><span className="badge">Ofertas técnicas</span><span className="badge">Apps para terreno</span></div>
               </div>
             </div>
