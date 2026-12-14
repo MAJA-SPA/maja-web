@@ -5,6 +5,11 @@ export const SOCIOS = [
 
 export const CORREO = "majaspaiqq@gmail.com";
 
+export const REDES = [
+  { nombre: "Instagram", usuario: "@maja.spa_iqq", url: "https://www.instagram.com/maja.spa_iqq/", icon: "instagram" },
+  { nombre: "TikTok", usuario: "@maja.spa5", url: "https://www.tiktok.com/@maja.spa5", icon: "tiktok" },
+] as const;
+
 /** Cupos de diagnóstico gratis que se muestran en la web. Actualízalo a mano para que siempre sea real. */
 export const CUPOS = 5;
 export const MES_CUPOS = "diciembre";
@@ -21,4 +26,5 @@ export const FOTOS = {
   mantenimiento: u("photo-1517089152318-42ec560349c0", 1400),
   paradas: u("photo-1622645636770-11fbf0611463", 1400),
   pymes: u("photo-1531058240690-006c446962d8", 1400),
+  gestion: u("photo-1531058240690-006c446962d8", 1400),
 };

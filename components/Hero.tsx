@@ -101,6 +101,7 @@ export default function Hero() {
           </div>
         </div>
         <div className="phone-zone" onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)}>
+          <p className="small">Pantallas de ejemplo · nombres, precios y cifras ficticios</p>
           <div className="phone" aria-live="polite">
             <Pantalla id={actual} />
           </div>

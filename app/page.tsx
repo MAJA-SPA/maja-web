@@ -8,7 +8,7 @@ import Icon from "@/components/Icon";
 import Motion from "@/components/Motion";
 import Segmentos from "@/components/Segmentos";
 import Vitrina from "@/components/Vitrina";
-import { CUPOS, MES_CUPOS, SOCIOS, linkWhatsApp } from "@/components/contacto";
+import { CUPOS, MES_CUPOS, REDES, SOCIOS, linkWhatsApp } from "@/components/contacto";
 
 const CASOS = [
   {
@@ -202,7 +202,14 @@ export default function Home() {
       <footer className="footer">
         <div className="wrap footer-in">
           <span style={{ display: "flex", alignItems: "center", gap: 12 }}><img src="/maja-logo.svg" alt="MAJA" width={46} height={20} style={{ height: 20, width: "auto" }} /> MAJA · Chile</span>
-          <span>Fotos: Unsplash</span>
+          <span style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
+            {REDES.map((r) => (
+              <a key={r.nombre} href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`${r.nombre} de MAJA (${r.usuario})`} style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "inherit" }}>
+                <Icon name={r.icon} size={18} /> {r.usuario}
+              </a>
+            ))}
+            <span>Fotos: Unsplash</span>
+          </span>
         </div>
       </footer>
 
