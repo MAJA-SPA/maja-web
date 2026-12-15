@@ -62,7 +62,7 @@ const FAQ: [string, string][] = [
   ["¿Cobran por usuario?", "No. Pagas el desarrollo y un soporte mensual fijo, tengas 5 o 500 usuarios."],
   ["¿De quién son el código y los datos?", "Tuyos. Dominios y servicios quedan a nombre de tu empresa."],
   ["¿Hacen asesoría de tesis?", "Sí. Asesoramos tesis y proyectos de título en metodología, desarrollo de software, análisis de datos, formato y preparación de la defensa. Armamos un plan a la medida de cada estudiante; la autoría siempre es del estudiante."],
-  ["¿Dónde están?", "Somos de Iquique. Atendemos en Iquique y Alto Hospicio en persona, y al resto de Chile en línea o en terreno."],
+  ["¿Dónde están?", "Somos de Iquique. En Iquique vamos a tu local o empresa y vemos todo en persona. Al resto de Chile lo atendemos en línea o en terreno."],
   ["¿Trabajan fuera de Iquique?", "Sí, en todo Chile: en línea y con visitas a terreno cuando el proyecto lo pide."],
 ];
 
