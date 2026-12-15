@@ -96,7 +96,7 @@ export default function Home() {
 
       <section className="trust" data-reveal="">
         <div className="wrap trust-in">
-          {[["wrench", "Terreno minero", "e ingeniería industrial"], ["users", "Sin cobro", "por usuario"], ["shield", "Soporte", "mensual y mejoras"], ["pin", "Todo Chile", "en línea y en terreno"]].map(([i, a, b]) => (
+          {[["wrench", "Terreno minero", "e ingeniería industrial"], ["users", "Sin cobro", "por usuario"], ["shield", "Soporte", "mensual y mejoras"], ["pin", "Desde Iquique", "a todo Chile"]].map(([i, a, b]) => (
             <div className="trust-item" key={a}><span className="ico"><Icon name={i} /></span><span><strong>{a}</strong>{b}</span></div>
           ))}
         </div>
@@ -210,7 +210,7 @@ export default function Home() {
 
       <footer className="footer">
         <div className="wrap footer-in">
-          <span style={{ display: "flex", alignItems: "center", gap: 12 }}><img src="/maja-logo.svg" alt="MAJA" width={46} height={20} style={{ height: 20, width: "auto" }} /> MAJA · Iquique, Chile · <a href="/desarrollo-web-iquique" style={{ color: "inherit" }}>Desarrollo web en Iquique</a></span>
+          <span style={{ display: "flex", alignItems: "center", gap: 12 }}><img src="/maja-logo.svg" alt="MAJA" width={46} height={20} style={{ height: 20, width: "auto" }} /> MAJA · Iquique, Chile</span>
           <span style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
             {REDES.map((r) => (
               <a key={r.nombre} href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`${r.nombre} de MAJA (${r.usuario})`} style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "inherit" }}>
