@@ -12,6 +12,7 @@ import { LogoMaja, PixelRail } from "@/components/Pixel";
 import Segmentos from "@/components/Segmentos";
 import Vitrina from "@/components/Vitrina";
 import { CUPOS, MES_CUPOS, REDES, SOCIOS, linkWhatsApp } from "@/components/contacto";
+import { faqJsonLd, jsonLd } from "@/components/seo";
 
 const CASOS = [
   {
@@ -55,18 +56,20 @@ const PASOS = [
   ["Soporte mensual", "Respaldos, arreglos y mejoras."],
 ];
 
-const FAQ = [
+const FAQ: [string, string][] = [
   ["¿Cuánto cuesta?", "Depende de lo que necesites. Después del diagnóstico gratis te damos un precio cerrado, sin cobro por usuario y sin sorpresas."],
   ["¿Cuánto se demoran?", "Una landing, una semana. Una app como la de pañol, entre 3 y 6 semanas. Siempre ves un prototipo en 48 horas."],
   ["¿Cobran por usuario?", "No. Pagas el desarrollo y un soporte mensual fijo, tengas 5 o 500 usuarios."],
   ["¿De quién son el código y los datos?", "Tuyos. Dominios y servicios quedan a nombre de tu empresa."],
   ["¿Hacen asesoría de tesis?", "Sí. Asesoramos tesis y proyectos de título en metodología, desarrollo de software, análisis de datos, formato y preparación de la defensa. Armamos un plan a la medida de cada estudiante; la autoría siempre es del estudiante."],
+  ["¿Dónde están?", "Somos de Iquique. Atendemos en Iquique y Alto Hospicio en persona, y al resto de Chile en línea o en terreno."],
   ["¿Trabajan fuera de Iquique?", "Sí, en todo Chile: en línea y con visitas a terreno cuando el proyecto lo pide."],
 ];
 
 export default function Home() {
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqJsonLd(FAQ))} />
       <Motion />
       <Spotlight />
       <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
@@ -207,7 +210,7 @@ export default function Home() {
 
       <footer className="footer">
         <div className="wrap footer-in">
-          <span style={{ display: "flex", alignItems: "center", gap: 12 }}><img src="/maja-logo.svg" alt="MAJA" width={46} height={20} style={{ height: 20, width: "auto" }} /> MAJA · Chile</span>
+          <span style={{ display: "flex", alignItems: "center", gap: 12 }}><img src="/maja-logo.svg" alt="MAJA" width={46} height={20} style={{ height: 20, width: "auto" }} /> MAJA · Iquique, Chile · <a href="/desarrollo-web-iquique" style={{ color: "inherit" }}>Desarrollo web en Iquique</a></span>
           <span style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
             {REDES.map((r) => (
               <a key={r.nombre} href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`${r.nombre} de MAJA (${r.usuario})`} style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "inherit" }}>
