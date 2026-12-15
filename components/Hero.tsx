@@ -89,9 +89,9 @@ export default function Hero() {
       <PlantaViva />
       <div className="wrap hero-in">
         <div data-hero="">
-          <p className="eyebrow">Apps y webs · De Arica a Punta Arenas</p>
+          <p className="eyebrow">Desde Iquique · Apps y webs para todo Chile</p>
           <h1 style={{ marginTop: 14 }}>Tu operación <em>en el celular</em>, sin papeles ni planillas sueltas</h1>
-          <p className="lead">Apps a medida para contratistas mineros y pymes. Hechas por gente que conoce el terreno.</p>
+          <p className="lead">Apps y páginas web a medida para contratistas mineros y pymes, hechas en Iquique por gente que conoce el terreno.</p>
           <div className="hero-ctas">
             <a href="#cotizar" className="btn btn-primary">Cotiza en 1 minuto <Icon name="arrow" size={18} /></a>
             <a href="#calculadora" className="btn btn-ghost">¿Cuánto estás perdiendo?</a>
