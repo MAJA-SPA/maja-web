@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Florería Miniic · Elegancia floral en Iquique</title>
-<meta name="claude:search" content="Prototipo de sitio web para una florería de Iquique: catálogo de ramos con filtros, armador interactivo de ramos con vista previa animada, pedido que se envía armado por WhatsApp y un panel para la dueña con pedidos, clientas, fechas importantes y recordatorios. Estilo minimalista, crema con amarillo girasol y tipografía serif.">
+<meta name="claude:search" content="Prototipo de sitio web para una florería de Iquique: catálogo de ramos con filtros, armador interactivo de ramos con vista previa animada, pedido que se envía armado por WhatsApp ofertas del día y un panel para la dueña con pedidos, clientas, fechas importantes, recordatorios y avisos de ofertas por WhatsApp. Estilo minimalista, crema con amarillo girasol y tipografía serif.">
 <meta name="description" content="Florería Miniic, Iquique. Ramos de girasoles, rosas y liliums, cajas de regalo y flores para matrimonios. Entregas a domicilio. Arma tu ramo y pídelo por WhatsApp.">
 <meta property="og:title" content="Florería Miniic · Elegancia floral en Iquique">
 <meta property="og:description" content="El arte de menos es más. Ramos, regalos y entregas a domicilio en Iquique.">
@@ -330,6 +330,49 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .nota-real{margin-top:22px;border:1px dashed rgba(30,38,32,.25);border-radius:18px;padding:16px 18px;font-size:.88rem;color:var(--tinta-2)}
 .nota-real b{color:var(--tinta)}
 
+
+/* ===== Ofertas del día ===== */
+.ofertas-sec{background:var(--tinta);color:var(--crema)}
+.ofertas-sec .eyebrow,.ofertas-sec .sec-head p{color:#B9B2A3}
+.ofertas-sec h2{color:var(--crema)}
+.of-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.of{background:#283129;border:1px solid rgba(255,255,255,.1);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.of .img{position:relative;aspect-ratio:4/3;overflow:hidden}
+.of .img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.of:hover .img img{transform:scale(1.06)}
+.of .desc-pct{position:absolute;right:12px;top:12px;background:var(--girasol);color:var(--tinta);font-weight:600;border-radius:999px;padding:6px 12px;font-size:.9rem}
+.of .quedan{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);border-radius:999px;padding:5px 10px;font-size:.75rem}
+.of .b{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.of h3{font-size:1.3rem;color:var(--crema)}
+.porque{font-size:.82rem;color:#D8D1C2;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;line-height:1.45}
+.porque b{color:var(--girasol)}
+.of .fila{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:10px}
+.of .precio s{color:#8f897c;font-weight:400;font-size:.85rem;margin-right:6px}
+.of .precio{font-size:1.15rem}
+.of .vence{font-size:.74rem;color:#B9B2A3}
+.of .agregar{background:var(--girasol);color:var(--tinta)}
+.of-vacio{color:#B9B2A3;border:1px dashed rgba(255,255,255,.2);border-radius:var(--r);padding:28px;text-align:center}
+/* Panel: ofertas y difusión */
+.of-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--linea)}
+.of-row:first-child{border-top:0}
+.of-row img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.of-row h4{font-weight:500;font-size:.95rem}
+.of-row p{font-size:.78rem;color:var(--tinta-2)}
+.switch{position:relative;width:50px;height:30px;border-radius:15px;background:#D9D2C5;transition:background .3s;flex:none}
+.switch::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.switch[aria-checked="true"]{background:#1FA855}
+.switch[aria-checked="true"]::after{transform:translateX(20px)}
+.msg-prev{width:100%;min-height:120px;border:1px solid var(--linea);border-radius:14px;padding:12px;background:#F7FBF5;font-size:16px;resize:vertical}
+.frec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--linea)}
+.frec input{width:20px;height:20px;accent-color:#1FA855}
+.frec h4{font-weight:500;font-size:.92rem}
+.frec p{font-size:.76rem;color:var(--tinta-2)}
+.acc-frec{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:end}
+.mini-cp{height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--linea);background:#fff;font-size:.78rem}
+.mini-cp:hover{border-color:var(--tinta)}
+.enviado{font-size:.75rem;color:#2F5A22;background:#DCEBD5;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.dif-barra{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+
 .revela{opacity:0;transform:translateY(30px)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -350,6 +393,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     </a>
     <ul>
       <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="#ofertas">Ofertas</a></li>
       <li><a href="#arma">Arma tu ramo</a></li>
       <li><a href="#ocasiones">Ocasiones</a></li>
       <li><a href="#como">Cómo pedir</a></li>
@@ -417,7 +461,17 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   </div>
 </section>
 
-<section class="sec" id="arma" style="padding-top:0">
+<section class="sec ofertas-sec" id="ofertas">
+  <div class="wrap">
+    <div class="sec-head revela">
+      <div><p class="eyebrow">Ofertas del día</p><h2>Lindas hoy,<br><em>a mejor precio.</em></h2></div>
+      <p>Flores de algunos días que siguen preciosas para regalar o decorar hoy, pero duran menos en florero. Te contamos por qué está en oferta cada una.</p>
+    </div>
+    <div class="of-grid" id="ofGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="arma">
   <div class="wrap">
     <div class="armador">
       <div>
@@ -582,6 +636,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <button class="p-tab" role="tab" aria-selected="true" data-v="hoy">Resumen</button>
     <button class="p-tab" role="tab" aria-selected="false" data-v="pedidos">Pedidos<b id="bPed">0</b></button>
     <button class="p-tab" role="tab" aria-selected="false" data-v="clientas">Clientas y fechas</button>
+    <button class="p-tab" role="tab" aria-selected="false" data-v="ofertas">Ofertas y WhatsApp</button>
   </div>
   <div class="p-body">
     <div class="p-vista on" id="v-hoy">
@@ -641,6 +696,33 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       </form>
       <div class="caja-p" style="padding-top:6px"><div id="listaCli"></div></div>
     </div>
+    <div class="p-vista" id="v-ofertas">
+      <div class="p-grid">
+        <div class="caja-p">
+          <h3>Ofertas <button class="btn btn-negro btn-sm" id="nuevaOf">+ Nueva oferta</button></h3>
+          <p class="sub">Las activas aparecen al tiro en la web, en "Ofertas del día".</p>
+          <form class="form-p" id="formOf">
+            <label>Ramo<select id="oProd"></select></label>
+            <label>Descuento<select id="oPct"><option>20</option><option selected>30</option><option>40</option><option>50</option></select></label>
+            <label>¿Por qué está en oferta?<select id="oMotivo"><option>Flores de 3 días: lindas hoy, duran menos en florero</option><option>Últimas unidades de la temporada</option><option>Pétalos exteriores con detalles, el centro perfecto</option><option>Ideal para decorar un evento hoy mismo</option></select></label>
+            <label>Cuántos quedan<input type="number" id="oCant" min="1" value="3"></label>
+            <label>Válida hasta<input type="date" id="oVence"></label>
+            <div class="full"><button type="button" class="btn btn-borde btn-sm" data-cancel>Cancelar</button><button class="btn btn-negro btn-sm">Crear oferta</button></div>
+          </form>
+          <div id="listaOf"></div>
+        </div>
+        <div class="caja-p">
+          <h3>Avisar por WhatsApp</h3>
+          <p class="sub">El mensaje se arma solo con el nombre de cada clienta frecuente (2 pedidos o más). Cópialo y pégalo en su chat, o ábrelo directo en WhatsApp. Gratis.</p>
+          <label class="ajuste" style="margin-bottom:10px">Oferta <select id="dOf" style="flex:1;min-width:0"></select></label>
+          <textarea class="msg-prev" id="dMsg" aria-label="Mensaje"></textarea>
+          <div class="dif-barra"><b id="dCuenta" style="font-size:.9rem"></b></div>
+          <div id="listaFrec"></div>
+        </div>
+      </div>
+      <div class="nota-real"><b>100% gratis:</b> cada clienta tiene "Copiar" (para pegar el mensaje en su chat) y "WhatsApp" (abre su chat con el mensaje ya escrito, si su número está en la ficha); solo hay que tocar enviar. El texto se puede editar arriba y <b>{nombre}</b> se cambia por el nombre de cada una. No usa la API pagada de Meta ni bots. Para mandar a muchas de una vez, también sirven las <b>listas de difusión</b> de la app gratuita WhatsApp Business (llegan a las clientas que tienen guardado el número de la florería).</div>
+    </div>
+
   </div>
 </section>
 <div class="toast" id="toast" role="status"></div>
@@ -892,7 +974,7 @@ $("#igGrid").innerHTML = ["girasol-gerbera","liliums","castillo","amarillos","ge
 
 /* ====== Panel Miniic (dueña) ====== */
 {
-const K = "miniic-panel-v1";
+const K = "miniic-panel-v2";
 const hoyD = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
 const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const masDias = n => { const d = hoyD(); d.setDate(d.getDate()+n); return d; };
@@ -913,10 +995,21 @@ function ejemplo(){
       {id:1, cli:"Camila R. (ejemplo)", prod:"Ramo 12 girasoles, papel kraft", fecha:iso(masDias(0)), total:21990, dir:"Sector centro", estado:"Listo", origen:"WhatsApp"},
       {id:2, cli:"Javiera M. (ejemplo)", prod:"Caja corazón con rosas", fecha:iso(masDias(1)), total:27990, dir:"Sector sur", estado:"Por hacer", origen:"Instagram"},
       {id:3, cli:"Fernanda T. (ejemplo)", prod:"Liliums con bombones", fecha:iso(masDias(-2)), total:34990, dir:"Retiro", estado:"Entregado", origen:"WhatsApp"},
+      {id:4, cli:"Camila R. (ejemplo)", prod:"Ramo de rosas rojas", fecha:iso(masDias(-20)), total:24990, dir:"Sector centro", estado:"Entregado", origen:"Instagram"},
+      {id:5, cli:"Camila R. (ejemplo)", prod:"Girasoles con globo", fecha:iso(masDias(-45)), total:22980, dir:"Sector centro", estado:"Entregado", origen:"WhatsApp"},
+      {id:6, cli:"Daniela P. (ejemplo)", prod:"Ramo Jardín", fecha:iso(masDias(-12)), total:22990, dir:"Sector norte", estado:"Entregado", origen:"Web"},
+      {id:7, cli:"Daniela P. (ejemplo)", prod:"Caja corazón", fecha:iso(masDias(-60)), total:27990, dir:"Sector norte", estado:"Entregado", origen:"WhatsApp"},
+      {id:8, cli:"Javiera M. (ejemplo)", prod:"Ramo Otoño", fecha:iso(masDias(-30)), total:21990, dir:"Sector sur", estado:"Entregado", origen:"Instagram"},
+    ],
+    ofertas: [
+      {id:1, prod:"intenso", pct:30, motivo:"Flores de 3 días: lindas hoy, duran menos en florero", cant:3, vence:iso(masDias(0)), activa:true},
+      {id:2, prod:"aurora", pct:40, motivo:"Pétalos exteriores con detalles, el centro perfecto", cant:1, vence:iso(masDias(1)), activa:true},
+      {id:3, prod:"otono", pct:20, motivo:"Últimas unidades de la temporada", cant:2, vence:iso(masDias(2)), activa:false},
     ]
   };
 }
 let D; try { D = JSON.parse(localStorage.getItem(K)) || ejemplo(); } catch(e){ D = ejemplo(); }
+if (!D.ofertas) D.ofertas = ejemplo().ofertas;
 const save = () => { try { localStorage.setItem(K, JSON.stringify(D)); } catch(e){} };
 
 function proximas(){
@@ -976,7 +1069,79 @@ function pintarClientas(){
       <button class="op" style="border-color:var(--linea);height:38px" data-addf="${c.id}">+ Fecha</button></div>`}).join("")
     : `<p class="vacio-p">No hay clientas con ese nombre.</p>`;
 }
-function pintarPanel(){ pintarHoy(); pintarPedidos(); pintarClientas(); }
+
+// ---- Ofertas (web + panel) y difusión por WhatsApp ----
+const prodDe = id => PRODUCTOS.find(p=>p.id===id);
+const precioOf = o => Math.round(prodDe(o.prod).p*(1-o.pct/100)/10)*10;
+const venceTxt = f => { const d = new Date(f+"T12:00"), h = hoyD(); const n = Math.round((new Date(f+"T00:00")-h)/864e5); return n<=0 ? "Válida solo hoy" : n===1 ? "Válida hasta mañana" : "Hasta el "+d.toLocaleDateString("es-CL",{day:"numeric",month:"long"}); };
+const ofVigentes = () => D.ofertas.filter(o => o.activa && o.cant>0 && o.vence >= iso(hoyD()));
+function pintarOfertasWeb(){
+  const l = ofVigentes();
+  $("#ofGrid").innerHTML = l.length ? l.map(o => { const p = prodDe(o.prod); return `
+    <article class="of">
+      <div class="img"><img src="img/${p.img}.jpg" alt="${esc(p.n)}" loading="lazy"><span class="desc-pct">−${o.pct}%</span><span class="quedan">Quedan ${o.cant}</span></div>
+      <div class="b"><h3>${esc(p.n)}</h3>
+        <p class="porque"><b>¿Por qué está en oferta?</b> ${esc(o.motivo)}.</p>
+        <div class="fila"><div><div class="precio"><s>${clp(p.p)}</s>${clp(precioOf(o))}</div><span class="vence">${venceTxt(o.vence)} · referencial</span></div>
+          <button class="agregar" data-of="${o.id}" aria-label="Agregar oferta ${esc(p.n)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      </div></article>`}).join("")
+    : `<div class="of-vacio">Hoy no hay ofertas. Síguenos en Instagram para enterarte de las próximas.</div>`;
+}
+$("#ofGrid").addEventListener("click", e => { const b = e.target.closest("[data-of]"); if(!b) return;
+  const o = D.ofertas.find(x=>x.id==b.dataset.of), p = prodDe(o.prod);
+  agregar({key:"of"+o.id, n:`${p.n} (oferta −${o.pct}%)`, img:p.img, p:precioOf(o), det:o.motivo}, b); });
+
+const frecuentes = () => D.clientas.map(c => ({c, n:D.pedidos.filter(p=>p.cli===c.nom).length})).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n);
+let enviados = new Set(), marcadas = new Set();
+function msgOferta(o){ const p = prodDe(o.prod); return `Hola {nombre} ✿ Como eres de nuestras clientas favoritas, te avisamos primero: hoy tenemos "${p.n}" con ${o.pct}% de descuento (${clp(precioOf(o))}).\n\n¿Por qué? ${o.motivo}.\nQuedan ${o.cant}. ${venceTxt(o.vence)}.\n\n¿Te lo reservamos? 🌻 Florería Miniic`; }
+function pintarOfertasPanel(){
+  $("#oProd").innerHTML = PRODUCTOS.map(p=>`<option value="${p.id}">${esc(p.n)} (${clp(p.p)})</option>`).join("");
+  $("#listaOf").innerHTML = D.ofertas.length ? D.ofertas.map(o => { const p = prodDe(o.prod); return `
+    <div class="of-row"><img src="img/${p.img}.jpg" alt="">
+      <div><h4>${esc(p.n)} · −${o.pct}% · ${clp(precioOf(o))}</h4><p>${esc(o.motivo)} · quedan ${o.cant} · ${venceTxt(o.vence).toLowerCase()}</p></div>
+      <button class="switch" role="switch" aria-checked="${o.activa}" data-sw="${o.id}" aria-label="Mostrar en la web"></button></div>`}).join("")
+    : `<p class="vacio-p">Aún no hay ofertas.</p>`;
+  const act = D.ofertas.filter(o=>o.activa);
+  const sel = $("#dOf").value;
+  $("#dOf").innerHTML = act.map(o=>`<option value="${o.id}">${esc(prodDe(o.prod).n)} −${o.pct}%</option>`).join("") || `<option value="">Activa una oferta primero</option>`;
+  if (act.some(o=>String(o.id)===sel)) $("#dOf").value = sel;
+  const o = act.find(x=>String(x.id)===$("#dOf").value);
+  if (!$("#dMsg").dataset.editado || !o) $("#dMsg").value = o ? msgOferta(o) : "";
+  pintarFrec();
+}
+function pintarFrec(){
+  const l = frecuentes();
+  $("#dCuenta").textContent = `${l.length} clientas frecuentes · ${enviados.size} enviados`;
+  $("#listaFrec").innerHTML = l.length ? l.map(({c,n}) => `
+    <div class="frec">
+      <div><h4>${esc(c.nom)}</h4><p>${n} pedidos${c.tel? " · +56 "+esc(c.tel):""}</p></div>
+      <div class="acc-frec"><button class="mini-cp" data-cp="${c.id}">Copiar</button>${enviados.has(c.id) ? `<span class="enviado">✓ Enviado</span>` : `<a class="mini-wa" data-env="${c.id}" href="#" target="_blank" rel="noopener">WhatsApp</a>`}</div></div>`).join("")
+    : `<p class="vacio-p">Aún no hay clientas con 2 pedidos o más.</p>`;
+}
+$("#listaOf").addEventListener("click", e => { const b = e.target.closest("[data-sw]"); if(!b) return;
+  const o = D.ofertas.find(x=>x.id==b.dataset.sw); o.activa = !o.activa; save(); pintarOfertasPanel(); pintarOfertasWeb();
+  toast(o.activa ? "✿ Oferta visible en la web" : "Oferta oculta de la web"); });
+$("#nuevaOf").addEventListener("click", () => { $("#formOf").classList.toggle("on"); $("#oVence").value = iso(hoyD()); });
+$("#formOf").addEventListener("submit", e => { e.preventDefault();
+  D.ofertas.unshift({id:Date.now(), prod:$("#oProd").value, pct:+$("#oPct").value, motivo:$("#oMotivo").value, cant:+$("#oCant").value||1, vence:$("#oVence").value||iso(hoyD()), activa:true});
+  save(); e.target.reset(); e.target.classList.remove("on"); $("#dMsg").dataset.editado=""; pintarOfertasPanel(); pintarOfertasWeb(); toast("✿ Oferta creada y publicada en la web"); });
+$("#dOf").addEventListener("change", () => { $("#dMsg").dataset.editado=""; enviados.clear(); pintarOfertasPanel(); });
+$("#dMsg").addEventListener("input", e => e.target.dataset.editado = "1");
+const textoPara = c => $("#dMsg").value.replaceAll("{nombre}", c.nom.split(" ")[0]);
+$("#listaFrec").addEventListener("click", async e => { const b = e.target.closest("[data-cp]"); if(!b) return;
+  if (!$("#dMsg").value.trim()){ toast("Primero activa una oferta"); return; }
+  const c = D.clientas.find(x=>x.id==b.dataset.cp), t = textoPara(c);
+  try { await navigator.clipboard.writeText(t); }
+  catch(err){ const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(_){} ta.remove(); }
+  b.textContent = "✓ Copiado"; setTimeout(()=>b.textContent="Copiar",1600); toast(`Mensaje para ${c.nom.split(" ")[0]} copiado: pégalo en su chat`); });
+$("#listaFrec").addEventListener("click", e => { const a = e.target.closest("[data-env]"); if(!a) return;
+  if (!$("#dMsg").value.trim()){ e.preventDefault(); toast("Primero activa una oferta"); return; }
+  const c = D.clientas.find(x=>x.id==a.dataset.env), num = c.tel ? "56"+c.tel.replace(/\D/g,"") : WHATSAPP;
+  a.href = `https://wa.me/${num}?text=${encodeURIComponent(textoPara(c))}`;
+  enviados.add(c.id); setTimeout(pintarFrec, 300); });
+pintarOfertasWeb();
+
+function pintarPanel(){ pintarHoy(); pintarPedidos(); pintarClientas(); pintarOfertasPanel(); }
 
 // pestañas
 $$(".p-tab").forEach(t => t.addEventListener("click", () => {
@@ -987,7 +1152,7 @@ $$(".p-tab").forEach(t => t.addEventListener("click", () => {
 }));
 const panel = $("#panel");
 $("#abrirPanel").addEventListener("click", () => { pintarPanel(); panel.classList.add("on"); panel.setAttribute("aria-hidden","false"); lenis && lenis.stop(); document.body.style.overflow="hidden"; setTimeout(()=>$("#cerrarPanel").focus(),60); });
-function cerrarPanel(){ panel.classList.remove("on"); panel.setAttribute("aria-hidden","true"); lenis && lenis.start(); document.body.style.overflow=""; }
+function cerrarPanel(){ pintarOfertasWeb(); panel.classList.remove("on"); panel.setAttribute("aria-hidden","true"); lenis && lenis.start(); document.body.style.overflow=""; }
 $("#cerrarPanel").addEventListener("click", cerrarPanel);
 addEventListener("keydown", e => { if (e.key==="Escape" && panel.classList.contains("on")) cerrarPanel(); });
 $("#diasAviso").addEventListener("change", e => { D.aviso = +e.target.value; save(); pintarHoy(); });
@@ -1013,6 +1178,7 @@ $("#formCli").addEventListener("submit", e => { e.preventDefault();
   else D.clientas.push({id:Date.now(), nom:$("#cNom").value.trim(), tel:$("#cTel").value.trim(), fechas:[fe]});
   save(); e.target.reset(); $("#cNom").disabled=false; e.target.dataset.para=""; e.target.classList.remove("on"); pintarPanel(); toast("✿ Fecha guardada: te avisaremos antes"); });
 
+// Al cerrar el panel se refresca la web
 // Los pedidos que llegan desde la web también quedan en el panel
 window.registrarPedidoWeb = (cli, prod, fecha, total, dir) => {
   D.pedidos.push({id:Date.now(), cli: cli || "Clienta web", prod, fecha: fecha || iso(masDias(1)), total, dir, estado:"Por hacer", origen:"Web"});
