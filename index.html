@@ -1074,8 +1074,8 @@ function dibujarRamo(florece){
     <g id="floresRamo">${flores}</g>
     <path d="M95 230 L200 420 L305 230 Q 260 262 200 258 Q 140 262 95 230Z" fill="${papel}"/>
     <path d="M95 230 Q 140 262 200 258" stroke="rgba(0,0,0,.12)" fill="none"/>
-    <path d="M168 330 q32 -14 64 0 l-6 14 q-26 -10 -52 0z" fill="${papel==="#B3262E"?"#F3EFE8":"#B3262E"}"/>
-    <path d="M200 337 l-26 26 M200 337 l26 26" stroke="${papel==="#B3262E"?"#F3EFE8":"#B3262E"}" stroke-width="7" stroke-linecap="round"/>
+    <path d="M168 330 q32 -14 64 0 l-6 14 q-26 -10 -52 0z" fill="#8B6B47"/>
+    <path d="M200 337 l-26 26 M200 337 l26 26" stroke="#8B6B47" stroke-width="4" stroke-linecap="round"/>
     ${ex.has("ferrero") ? `<g transform="translate(278 352)"><rect x="-40" y="-26" width="80" height="52" rx="10" fill="#6B3E1F"/><rect x="-40" y="-26" width="80" height="14" rx="6" fill="#D4A23A"/>${[-24,-8,8,24].map(x=>`<circle cx="${x}" cy="8" r="7" fill="#D4A23A"/>`).join("")}</g>`:""}
     ${ex.has("peluche") ? `<g transform="translate(108 360)"><circle r="32" fill="#B88A5E"/><circle cx="-24" cy="-26" r="12" fill="#B88A5E"/><circle cx="24" cy="-26" r="12" fill="#B88A5E"/><ellipse cy="8" rx="14" ry="10" fill="#E3C9A6"/><circle cx="-10" cy="-6" r="3" fill="#2A1A0E"/><circle cx="10" cy="-6" r="3" fill="#2A1A0E"/><circle cy="4" r="3.4" fill="#2A1A0E"/></g>`:""}
     ${ex.has("globo") ? `<g class="globo"><path d="M330 120 q-10 80 -60 140" stroke="#ddd" fill="none"/><path d="M330 30 c32 0 46 30 30 60 c-10 18 -22 30 -30 34 c-8 -4 -20 -16 -30 -34 c-16 -30 -2 -60 30 -60z" fill="#E0465A"/><ellipse cx="318" cy="52" rx="7" ry="11" fill="#fff" opacity=".35"/></g>`:""}
