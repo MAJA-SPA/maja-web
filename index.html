@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabi Lash Brows | Extensiones de pestañas en Iquique</title>
+<meta name="description" content="Extensiones de pestañas, cejas y limpieza facial. Mira el catálogo con precios y escríbeme por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Fabi Lash Brows | Extensiones de pestañas en Iquique">
+<meta property="og:description" content="Mira el catálogo, arma tu set y escríbeme por WhatsApp.">
+<meta name="theme-color" content="#E6DACA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23E6DACA'/%3E%3Cpath d='M4 12q12 11 24 0M8 16l-3 6M13 18l-1 7M19 18l1 7M24 16l3 6' fill='none' stroke='%2315110E' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<p class="aviso">Prototipo de MAJA. Precios tomados del catálogo 2026 de Fabi Lash Brows. Lo marcado como ejemplo está por confirmar.</p>
+
+<header class="barra">
+  <a class="marca" href="#inicio">Fabi Lash Brows</a>
+  <nav id="menu" aria-label="Principal">
+    <a href="#pestanas">Pestañas</a>
+    <a href="#cejas">Cejas</a>
+    <a href="#facial">Facial</a>
+    <a href="#cursos">Cursos</a>
+    <a href="#trayectoria">Trayectoria</a>
+    <a href="#resenas">Reseñas</a>
+    <a href="#llegar">Cómo llegar</a>
+  </nav>
+  <button class="abre-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+</header>
+
+<main id="contenido">
+
+<section class="portada" id="inicio">
+  <canvas id="ojo-portada" role="img" aria-label="Dibujo de un ojo cerrado con extensiones de pestañas y la ceja perfilada"></canvas>
+  <div class="portada-texto">
+    <h1>Pestañas que se notan con los ojos cerrados</h1>
+    <p>Soy Fabiana, bicampeona en volumen ruso. Elige el efecto que te gusta y lo vemos por WhatsApp.</p>
+    <div class="acciones">
+      <a class="boton" data-wa="Hola Fabiana, vi tu página y quiero consultar por extensiones de pestañas.">Escríbeme por WhatsApp</a>
+      <a class="enlace" href="#pestanas">Ver el catálogo</a>
+    </div>
+  </div>
+</section>
+
+<section class="catalogo" id="pestanas">
+  <div class="cabeza">
+    <h2>Extensiones de pestañas</h2>
+    <p>Toca la que te guste y me llega tu consulta por WhatsApp. No tienes que registrarte.</p>
+  </div>
+  <ul class="fotos" id="fotos"></ul>
+  <div class="extras">
+    <h3>Retiros y detalles</h3>
+    <dl>
+      <div><dt>Retiro de mi servicio</dt><dd>$4.000</dd></div>
+      <div><dt>Retiro de otro salón</dt><dd>$6.000</dd></div>
+      <div><dt>Pestañas de colores</dt><dd>$4.000</dd></div>
+      <div><dt>Pestañas con glitter</dt><dd>$3.000</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="armar" id="arma">
+  <div class="armar-ojo">
+    <canvas id="ojo-armar" role="img" aria-label="Vista previa del set elegido"></canvas>
+    <p class="nota">Dibujo de referencia. El resultado depende de tu pestaña natural.</p>
+  </div>
+  <form class="armar-panel" id="form-armar">
+    <h2>Arma tu set</h2>
+    <p class="bajada">Mira cómo cambia la mirada y mándame tu idea lista.</p>
+    <fieldset><legend>Efecto</legend><div class="opciones" data-grupo="efecto"></div></fieldset>
+    <fieldset><legend>Diseño</legend><div class="opciones" data-grupo="diseno"></div></fieldset>
+    <fieldset><legend>Curva</legend><div class="opciones" data-grupo="curva"></div></fieldset>
+    <div class="largo">
+      <label for="largo">Largo máximo</label><output id="largo-valor" for="largo">12 mm</output>
+      <input type="range" id="largo" min="9" max="15" step="1" value="12">
+    </div>
+    <p class="resumen" id="resumen" aria-live="polite"></p>
+    <a class="boton claro" id="enviar-set">Enviar este set por WhatsApp</a>
+  </form>
+</section>
+
+<section class="promos" aria-label="Promociones">
+  <a data-wa="Hola Fabiana, quiero el pack Full Mirada (efecto rímel + perfilado de cejas)."><strong>Full Mirada, $35.000</strong><span>Efecto rímel más perfilado de cejas</span></a>
+  <a data-wa="Hola Fabiana, quiero ir con una amiga y usar el descuento de $2.000 para las dos."><strong>Ven con una amiga</strong><span>Las dos reciben $2.000 de descuento</span></a>
+</section>
+
+<section class="cejas" id="cejas">
+  <div class="cabeza"><h2>Diseño de cejas</h2><p>Todos los diseños parten con visagismo: la ceja se marca según las proporciones de tu rostro.</p></div>
+  <ul>
+    <li><img src="img/ceja-perfilado.jpg" alt="Ceja perfilada" loading="lazy" width="318" height="248"><h3>Perfilado</h3><p>Visagismo y depilación hindú</p><b>$6.000</b><a class="enlace" data-wa="Hola Fabiana, quiero consultar por perfilado de cejas.">Consultar<span class="oculto"> por perfilado de cejas</span></a></li>
+    <li><img src="img/ceja-henna.jpg" alt="Ceja perfilada con henna" loading="lazy" width="315" height="516"><h3>Perfilado con henna</h3><p>Visagismo, depilación hindú y henna</p><b>$13.000</b><a class="enlace" data-wa="Hola Fabiana, quiero consultar por perfilado de cejas con henna.">Consultar<span class="oculto"> por perfilado con henna</span></a></li>
+    <li><img src="img/ceja-laminado.jpg" alt="Ceja laminada" loading="lazy" width="302" height="505"><h3>Laminado</h3><p>Laminado, visagismo y depilación. Tinte por $3.000 adicionales</p><b>$18.000</b><a class="enlace" data-wa="Hola Fabiana, quiero consultar por laminado de cejas.">Consultar<span class="oculto"> por laminado de cejas</span></a></li>
+  </ul>
+</section>
+
+<section class="facial" id="facial">
+  <div class="facial-cabeza"><h2>Tratamientos faciales</h2><p>Protocolo personalizado según lo que necesita tu piel: acné, manchas o sensibilidad.</p></div>
+  <ul>
+    <li><img src="img/facial-glow.jpg" alt="" loading="lazy" width="277" height="246"><div><h3>Facial iluminador glow</h3><p>Devuelve luminosidad y vitalidad a la piel opaca o cansada.</p></div><div class="datos"><b>$30.000</b><a class="enlace" data-wa="Hola Fabiana, quiero consultar por el facial iluminador glow.">Consultar<span class="oculto"> por facial glow</span></a></div></li>
+    <li><img src="img/facial-profunda.jpg" alt="" loading="lazy" width="277" height="257"><div><h3>Limpieza facial profunda</h3><p>Elimina impurezas, células muertas y puntos negros con un protocolo completo.</p></div><div class="datos"><b>$25.000</b><a class="enlace" data-wa="Hola Fabiana, quiero consultar por la limpieza facial profunda.">Consultar<span class="oculto"> por limpieza profunda</span></a></div></li>
+    <li><img src="img/facial-basica.jpg" alt="" loading="lazy" width="277" height="154"><div><h3>Limpieza facial básica</h3><p>Limpieza suave para mantener la piel fresca y sin suciedad superficial.</p></div><div class="datos"><b>$20.000</b><a class="enlace" data-wa="Hola Fabiana, quiero consultar por la limpieza facial básica.">Consultar<span class="oculto"> por limpieza básica</span></a></div></li>
+  </ul>
+</section>
+
+<section class="cursos" id="cursos">
+  <div class="cursos-texto">
+    <h2>Aprende conmigo</h2>
+    <p>Formo a profesionales de las pestañas. Aquí ves qué incluye el curso, qué academia lo avala y el certificado que recibes.</p>
+    <div class="curso">
+      <h3>Curso de extensiones de pestañas <span class="ejemplo">Ejemplo</span></h3>
+      <dl>
+        <div><dt>Academia que avala</dt><dd>Por confirmar</dd></div>
+        <div><dt>Modalidad</dt><dd>Por confirmar</dd></div>
+        <div><dt>Duración</dt><dd>Por confirmar</dd></div>
+        <div><dt>Próxima fecha</dt><dd>Por confirmar</dd></div>
+      </dl>
+      <h4>Qué incluye</h4>
+      <ul>
+        <li>Clase teórica y material de estudio</li>
+        <li>Práctica guiada</li>
+        <li>Kit de trabajo</li>
+        <li>Certificado avalado por la academia</li>
+      </ul>
+      <a class="boton" data-wa="Hola Fabiana, quiero información sobre tus cursos.">Pedir información del curso</a>
+    </div>
+  </div>
+  <figure class="certificado">
+    <div class="papel">
+      <p class="c-tit">Certificado</p>
+      <p>Se otorga a</p>
+      <p class="c-nom">Nombre de la alumna</p>
+      <p>por completar el curso de extensiones de pestañas</p>
+      <div class="c-pie"><span>Fabiana<small>Lash trainer</small></span><span>Academia<small>que avala el curso</small></span></div>
+    </div>
+    <figcaption>Certificado de ejemplo. Aquí va el real, con el nombre y logo de la academia.</figcaption>
+  </figure>
+</section>
+
+<section class="trayectoria" id="trayectoria">
+  <div class="sobre">
+    <img src="img/fabiana.jpg" alt="Fabiana, con chaqueta blanca y una tijera en la mano" loading="lazy" width="732" height="601">
+    <div>
+      <h2>Mi trayectoria</h2>
+      <p>Soy Fabiana, cosmetóloga y lash trainer con más de 5 años de experiencia. He participado en congresos nacionales e internacionales y capacito a otras profesionales.</p>
+      <p class="titulos"><strong>Bicampeona en volumen ruso</strong><strong>Primer lugar en volumen tecnológico</strong></p>
+    </div>
+  </div>
+  <div class="hoja">
+    <div class="filtros" role="group" aria-label="Filtrar trayectoria">
+      <button aria-pressed="true" data-f="todo">Todo</button>
+      <button aria-pressed="false" data-f="congreso">Congresos</button>
+      <button aria-pressed="false" data-f="competencia">Competencias</button>
+      <button aria-pressed="false" data-f="capacitacion">Capacitaciones</button>
+      <button aria-pressed="false" data-f="curso">Cursos dictados</button>
+    </div>
+    <ul class="hitos">
+      <li data-t="congreso"><span>Marzo 2027</span><strong>Royal Congress Chile</strong><em>Participante, 27 y 28 de marzo</em></li>
+      <li data-t="competencia"><span>Por confirmar</span><strong>Competencia en Madrid</strong><em>España</em></li>
+      <li data-t="competencia"><span>Por confirmar</span><strong>Competencia en La Serena</strong><em>Chile</em></li>
+      <li data-t="capacitacion"><span>Ejemplo</span><strong>Nombre de tu capacitación</strong><em>Academia y año</em></li>
+      <li data-t="curso"><span>Ejemplo</span><strong>Nombre de un curso que dictaste</strong><em>Ciudad y año</em></li>
+    </ul>
+  </div>
+</section>
+
+<section class="resenas" id="resenas">
+  <form id="form-resena">
+    <h2>¿Ya te atendiste conmigo?</h2>
+    <p>Déjame tu reseña. Me llega por WhatsApp y la publico en esta página.</p>
+    <fieldset class="estrellas"><legend>Tu nota</legend><div id="estrellas"></div></fieldset>
+    <label for="r-nombre">Tu nombre</label>
+    <input id="r-nombre" name="nombre" autocomplete="given-name" maxlength="40" required>
+    <label for="r-serv">Servicio</label>
+    <select id="r-serv" name="servicio"><option>Extensiones de pestañas</option><option>Cejas</option><option>Limpieza facial</option><option>Curso</option></select>
+    <label for="r-texto">Cómo fue tu experiencia</label>
+    <textarea id="r-texto" name="texto" rows="4" maxlength="280" required></textarea>
+    <button class="boton" type="submit">Enviar reseña</button>
+  </form>
+  <figure class="vista">
+    <figcaption>Así se verá tu reseña</figcaption>
+    <p class="v-nota" id="v-nota" aria-hidden="true">★★★★★</p>
+    <blockquote id="v-texto">Escribe en el formulario y tu reseña aparece aquí.</blockquote>
+    <p class="v-pie"><strong id="v-nombre">Tu nombre</strong><span id="v-serv">Extensiones de pestañas</span></p>
+  </figure>
+</section>
+
+<section class="llegar" id="llegar">
+  <svg class="mapa" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa ilustrado de ejemplo">
+    <rect width="600" height="420" fill="#E6DACA"/>
+    <g stroke="#FBF8F3" fill="none" stroke-linecap="square">
+      <path stroke-width="22" d="M-10 300L610 214M206-10L262 430"/>
+      <path stroke-width="10" d="M-10 90L610 4M-10 196L610 110M-10 400L610 314M60-10L116 430M340-10L396 430M476-10L532 430"/>
+    </g>
+    <path d="M-10 -10H40Q10 200 70 430H-10Z" fill="#D3C2AB"/>
+    <g transform="translate(362 162)"><path d="M0 0C-34-40-30-78 0-78S34-40 0 0Z" fill="#15110E"/><circle cy="-48" r="10" fill="#FBF8F3"/></g>
+  </svg>
+  <div class="llegar-texto">
+    <h2>Cómo llegar</h2>
+    <p><strong>Iquique, Chile</strong><br>Dirección exacta por confirmar</p>
+    <p>Horario de atención por confirmar</p>
+    <div class="acciones">
+      <a class="boton" id="maps" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      <a class="enlace" data-wa="Hola Fabiana, ¿me ayudas con la dirección?">Pedir indicaciones</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="marca">Fabi Lash Brows</p>
+  <p class="redes"><a href="https://www.instagram.com/fabilashbrows._/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@fabianannays" target="_blank" rel="noopener">TikTok</a><a data-wa="Hola Fabiana, vi tu página y quiero hacerte una consulta.">WhatsApp</a></p>
+  <p class="maja">Prototipo por <a href="https://maja-web-two.vercel.app" target="_blank" rel="noopener">MAJA</a></p>
+</footer>
+
+<a class="flotante" data-wa="Hola Fabiana, vi tu página y quiero hacerte una consulta.">WhatsApp</a>
+<script src="app.js"></script>
+</body>
+</html>
