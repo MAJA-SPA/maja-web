@@ -5,6 +5,7 @@ import Cotizador from "@/components/Cotizador";
 import CuadernoApp from "@/components/CuadernoApp";
 import Demo from "@/components/Demo";
 import { MobileBar, WhatsAppFab } from "@/components/Extras";
+import Fondo from "@/components/Fondo";
 import Hero from "@/components/Hero";
 import Icon from "@/components/Icon";
 import Motion from "@/components/Motion";
@@ -65,6 +66,8 @@ const EQUIPO = [
 
 export default function Home() {
   return (
+    <>
+    <Fondo />
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqJsonLd(FAQ))} />
       <Motion />
@@ -195,5 +198,6 @@ export default function Home() {
       <WhatsAppFab />
       <MobileBar />
     </main>
+    </>
   );
 }

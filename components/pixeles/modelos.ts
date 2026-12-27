@@ -1,11 +1,11 @@
 /* Modelos hechos de cubos ("píxeles") para la portada: una faena, una tienda y un celular.
    Se generan en el navegador, sin archivos 3D que descargar. La sombra queda calculada por cubo. */
 
-type RGB = readonly [number, number, number];
+export type RGB = readonly [number, number, number];
 export type Cubo = { x: number; y: number; z: number; s: number; c: RGB; luz: number; tipo: number };
 
 const hex = (h: string): RGB => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-const C = {
+export const C = {
   suelo: hex("#1b1f3a"), suelo2: hex("#232849"), duna: hex("#4a3f8f"), duna2: hex("#6a5bc0"),
   acero: hex("#a9b3d1"), aceroO: hex("#4a5580"), claro: hex("#e4e8fb"), blanco: hex("#eef0ff"),
   lav: hex("#b9a7ff"), vio: hex("#7c5cff"), vioO: hex("#4a35b0"), cian: hex("#3ee6f5"), cianO: hex("#1c8fa3"),
@@ -30,7 +30,7 @@ export function azar(semilla: number) {
   };
 }
 
-class Obra {
+export class Obra {
   mapa = new Map<string, Cubo>();
   sueltos: Cubo[] = [];
 
@@ -51,11 +51,12 @@ class Obra {
     }
   }
 
-  /** Quita los cubos tapados y calcula sombra y oclusión de cada uno. */
-  terminar(): (Cubo & { sombra: number })[] {
+  /** Quita los cubos tapados y calcula sombra y oclusión de cada uno. Si el objeto gira (fijo = false), solo oclusión. */
+  terminar(fijo = true): (Cubo & { sombra: number })[] {
     const hay = (x: number, y: number, z: number) => this.mapa.has(`${x},${y},${z}`);
     const LUZ = [-0.62, 0.86, 0.5];
     const sombra = (x: number, y: number, z: number, propio: number) => {
+      if (!fijo) return 1;
       for (let i = 1 + propio; i < 34; i++) if (hay(Math.round(x + LUZ[0] * i), Math.round(y + LUZ[1] * i), Math.round(z + LUZ[2] * i))) return 0.48;
       return 1;
     };

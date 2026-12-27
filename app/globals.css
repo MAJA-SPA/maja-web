@@ -5,12 +5,14 @@
   --text: #eef0fa; --muted: #aab2cf; --faint: #8590b3;
   --cyan: #3ee6f5; --cyan-ink: #05070f; --lav: #b9a7ff; --vio: #7c5cff;
   --amber: #fbbf6a; --green: #4ade80; --red: #f98b8b;
+  /* Las barras no van 100 % opacas: Chromium recorta mal un lienzo WebGL que queda detrás de una franja opaca. */
+  --barra: rgba(5, 7, 15, 0.985);
   --r: 3px; --ease: cubic-bezier(0.23, 1, 0.32, 1);
   --titulo: var(--font-grotesk), var(--font-inter), sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; scrollbar-color: var(--line-2) var(--bg); }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-inter), system-ui, sans-serif; font-size: 17px; line-height: 1.55; }
+body { margin: 0; color: var(--text); font-family: var(--font-inter), system-ui, sans-serif; font-size: 17px; line-height: 1.55; }
 ::selection { background: var(--cyan); color: var(--cyan-ink); }
 h1, h2, h3, h4 { font-family: var(--titulo); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.12; letter-spacing: -0.015em; }
 p { margin: 0; text-wrap: pretty; }
@@ -30,10 +32,16 @@ section[id] { scroll-margin-top: 64px; }
 
 /* Secciones pintadas enteras en un color de la marca */
 .campo { color: var(--bg); --text: #05070f; --muted: #241f45; --faint: #3a3363; }
-.campo.lavanda { background: var(--lav); }
-.campo.cian { background: var(--cyan); --muted: #0b2f38; --faint: #14434d; }
+.campo { position: relative; }
+.campo::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--tono); }
+.campo.lavanda { --tono: var(--lav); }
+.campo.cian { --tono: var(--cyan); --muted: #0b2f38; --faint: #14434d; }
 .campo :focus-visible { outline-color: var(--bg); }
 .campo ::selection { background: var(--bg); color: #fff; }
+
+/* Fondo vivo: objetos 3D detrás del contenido. Va sobre los colores de sección y bajo los textos. */
+html { transition: background-color 900ms ease; }
+.fondo { position: fixed; will-change: transform; left: 0; top: 64px; z-index: -1; width: 100%; height: calc(100lvh - 64px); pointer-events: none; }
 
 /* Botones */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: var(--r); font-weight: 600; font-size: 16px; border: 1px solid transparent; transition: transform 160ms var(--ease), background-color 160ms, border-color 160ms, color 160ms; }
@@ -52,10 +60,10 @@ section[id] { scroll-margin-top: 64px; }
 }
 
 /* Franja y navegación */
-.offer { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; padding: 9px 20px; font-size: 14px; background: var(--lav); color: var(--bg); text-align: center; }
+.offer { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; padding: 9px 20px; font-size: 14px; background: rgba(185, 167, 255, 0.985); color: var(--bg); text-align: center; }
 .offer a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 .offer :focus-visible { outline-color: var(--bg); }
-.nav { position: sticky; top: 0; z-index: 40; background: var(--bg); }
+.nav { position: sticky; top: 0; z-index: 40; background: var(--barra); }
 .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
 .nav-links { display: flex; align-items: center; gap: 26px; font-size: 15px; color: var(--muted); }
 .nl { padding: 10px 0; transition: color 160ms; }
@@ -68,7 +76,7 @@ section[id] { scroll-margin-top: 64px; }
 /* Portada */
 .hero { position: relative; height: 380svh; }
 .hero.quieto, .hero.plano { height: auto; }
-.hero-fijo { position: sticky; top: 64px; height: calc(100svh - 64px); min-height: 600px; overflow: hidden; background: linear-gradient(#05070f 40%, #100e24 100%); }
+.hero-fijo { position: sticky; top: 64px; height: calc(100svh - 64px); min-height: 600px; overflow: hidden; }
 .hero-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms; }
 .hero.\33 d .hero-lienzo, .hero.quieto .hero-lienzo { opacity: 1; }
 @media (min-width: 961px) { .hero-lienzo { -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.1) 35%, #000 52%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.1) 35%, #000 52%); } }
@@ -560,6 +568,7 @@ a:hover > .logo-px .lp { animation: lp-latido 600ms ease; }
   .seg-tabs i { margin-left: -20px; }
   .calc, .dos, .quote, .demo { grid-template-columns: 1fr; }
   .dos-fijo { position: static; }
+  .section { padding-top: 176px; }
   .pasos { grid-template-columns: 1fr; gap: 0; }
   .pasos li, .pasos li:last-child { padding: 0 0 34px 36px; }
   .pasos li::before { left: 5px; right: auto; top: 6px; bottom: -6px; width: 2px; height: auto; }
@@ -600,7 +609,7 @@ a:hover > .logo-px .lp { animation: lp-latido 600ms ease; }
   .sensor small { display: none; }
   .hero-estados { bottom: 112px; }
   .wa-fab { display: none; }
-  .mobile-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line-2); }
+  .mobile-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--barra); border-top: 1px solid var(--line-2); }
 }
 @media (max-height: 640px) and (min-width: 961px) { .hero-estados { display: none; } }
 
