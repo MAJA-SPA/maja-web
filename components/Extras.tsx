@@ -30,7 +30,7 @@ export function WhatsAppFab() {
           ))}
         </div>
       )}
-      <button type="button" className="btn btn-primary glow" aria-expanded={abierto} aria-controls="wa-menu" onClick={() => setAbierto((v) => !v)} style={{ borderRadius: 999, border: 0 }}>
+      <button type="button" className="btn btn-primary" aria-expanded={abierto} aria-controls="wa-menu" onClick={() => setAbierto((v) => !v)}>
         <Icon name="chat" /> Escríbenos
       </button>
     </div>
@@ -54,21 +54,4 @@ export function MobileBar() {
       <a className="btn btn-primary btn-sm" href="#cotizar" onClick={() => setAbierto(false)}>Cotizar</a>
     </div>
   );
-}
-
-/** Brillo que sigue al cursor en tarjetas (solo con mouse). */
-export function Spotlight() {
-  useEffect(() => {
-    if (!window.matchMedia("(hover: hover)").matches) return;
-    const mover = (e: PointerEvent) => {
-      const el = (e.target as HTMLElement)?.closest?.<HTMLElement>(".glass, .card, .case, .price, .step, .person");
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--my", `${e.clientY - r.top}px`);
-    };
-    document.addEventListener("pointermove", mover, { passive: true });
-    return () => document.removeEventListener("pointermove", mover);
-  }, []);
-  return null;
 }

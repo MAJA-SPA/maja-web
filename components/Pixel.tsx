@@ -18,16 +18,27 @@ export function LogoMaja({ alto = 32 }: { alto?: number }) {
   );
 }
 
+/** El logo a todo el ancho, para el cierre de la página. */
+export function LogoGigante() {
+  return (
+    <svg className="logo-xl" viewBox="28 68 536 120" aria-hidden="true">
+      <path fillRule="evenodd" d={LETRAS} />
+      <rect x="246" y="154" width="16" height="16" fill="#3EE6F5" />
+      <rect x="496" y="154" width="16" height="16" fill="#3EE6F5" />
+    </svg>
+  );
+}
+
 const SECCIONES = [
   ["inicio", "Inicio"],
   ["antes-despues", "Antes y después"],
   ["servicios", "Servicios"],
-  ["calculadora", "Calculadora"],
-  ["calidad", "Calidad"],
   ["casos", "Casos"],
-  ["tesis", "Tesis"],
-  ["como", "Cómo trabajamos"],
+  ["calculadora", "Calculadora"],
   ["demo", "Demo"],
+  ["calidad", "Calidad"],
+  ["como", "Cómo trabajamos"],
+  ["tesis", "Tesis"],
   ["equipo", "Quiénes somos"],
   ["cotizar", "Cotizar"],
   ["preguntas", "Preguntas"],

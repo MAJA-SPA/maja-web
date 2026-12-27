@@ -77,14 +77,13 @@ export default function Demo() {
   const criticos = epp.filter((e) => e.stock <= e.minimo).length;
 
   return (
-    <section className="section band" id="demo" data-reveal="">
+    <section className="section" id="demo">
       <div className="wrap">
-        <p className="eyebrow">Demo · Pruébala tú</p>
         <h2 className="h2">Así funciona una app de pañol</h2>
         <p className="lead">Elige un trabajador, presta herramientas, entrega EPP o escanea un QR. Es una demo: nada se guarda.</p>
 
         <div className="demo">
-          <div className="panel glass demo-app">
+          <div className="panel demo-app">
             <div className="demo-top">
               <div className="demo-kpis">
                 <span className="kpi"><strong>{prestadas}</strong> prestadas</span>
@@ -135,11 +134,11 @@ export default function Demo() {
             )}
           </div>
 
-          <div className="panel glass demo-log">
-            <h3 style={{ fontSize: 20 }}>Registro en vivo</h3>
+          <div className="panel demo-log">
+            <h3>Registro en vivo</h3>
             <p className="small" style={{ marginTop: 4 }}>Lo que vería tu supervisor desde su celular.</p>
             <ol>
-              {log.map((l, i) => <li key={l + i}>{l}</li>)}
+              {log.map((l, i) => <li key={`${log.length - i} ${l}`}>{l}</li>)}
             </ol>
             <a href="#cotizar" className="btn btn-primary" style={{ marginTop: "auto" }}>Quiero esto en mi empresa <Icon name="arrow" size={18} /></a>
           </div>

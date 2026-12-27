@@ -14,7 +14,7 @@ const RUBROS = [
   { id: "Pyme o comercio", icon: "store", sub: "Comida, ropa, accesorios" },
   { id: "Otro", icon: "spark", sub: "Cuéntanos en el paso 3" },
 ];
-const NECESIDADES = ["Página web", "Catálogo y pedidos", "Control de pañol", "Personal y acreditación", "Órdenes de trabajo", "Informes y tableros", "Fotos y contenido con IA", "No sé, quiero asesoría"];
+const NECESIDADES = ["Página web", "Catálogo y pedidos", "Control de pañol", "Personal y acreditación", "Órdenes de trabajo", "Agenda y reservas", "Ingresos, egresos y comisiones", "Informes y tableros", "Fotos y contenido con IA", "No sé, quiero asesoría"];
 
 type Estado = "editando" | "enviando" | "enviado";
 
@@ -53,32 +53,31 @@ export default function Cotizador() {
   }
 
   return (
-    <section className="section" id="cotizar" data-reveal="">
+    <section className="section campo cian" id="cotizar">
       <div className="wrap">
         <div className="quote">
           <div>
-            <p className="eyebrow">Cotiza en 1 minuto</p>
             <h2 className="h2">Cuéntanos qué necesitas</h2>
-            <p className="lead">Tres toques y te respondemos dentro de 24 horas hábiles. Diagnóstico gratis, por videollamada o en tu empresa.</p>
+            <p className="lead">Tres pasos y te respondemos dentro de 24 horas hábiles. Diagnóstico gratis, por videollamada o en tu empresa.</p>
             <div className="contact-list">
               {SOCIOS.map((s) => (
-                <a key={s.wa} className="wa-card glass" href={linkWhatsApp(s.wa, s.corto)} target="_blank" rel="noopener noreferrer">
-                  <span className="avatar" style={{ width: 46, height: 46, fontSize: 18, borderRadius: 14 }}>{s.inicial}</span>
+                <a key={s.wa} className="wa-card" href={linkWhatsApp(s.wa, s.corto)} target="_blank" rel="noopener noreferrer">
+                  <span className="avatar">{s.inicial}</span>
                   <span><strong>{s.nombre}</strong><small>WhatsApp {s.telefono}</small></span>
-                  <span style={{ marginLeft: "auto", color: "var(--green)" }}><Icon name="chat" /></span>
+                  <span style={{ marginLeft: "auto" }}><Icon name="chat" /></span>
                 </a>
               ))}
-              <a className="wa-card glass" href={`mailto:${CORREO}?subject=${encodeURIComponent("Cotización desde la web de MAJA")}`}>
+              <a className="wa-card" href={`mailto:${CORREO}?subject=${encodeURIComponent("Cotización desde la web de MAJA")}`}>
                 <span className="ico"><Icon name="mail" /></span>
                 <span><strong>Correo</strong><small>{CORREO}</small></span>
               </a>
             </div>
           </div>
 
-          <div className="panel glass" aria-live="polite">
+          <div className="panel" aria-live="polite">
             {estado === "enviado" ? (
               <div style={{ textAlign: "center", padding: "24px 0" }}>
-                <span className="ico" style={{ width: 64, height: 64, margin: "0 auto", borderRadius: 20 }}><Icon name="check" size={30} /></span>
+                <span className="ico" style={{ width: 64, height: 64, margin: "0 auto" }}><Icon name="check" size={30} /></span>
                 <h3 style={{ fontSize: 26, marginTop: 18 }}>¡Listo, {nombre.split(" ")[0]}!</h3>
                 <p style={{ color: "var(--muted)", marginTop: 8 }}>Te contactamos pronto. Si es urgente, escríbenos ahora:</p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center", marginTop: 18 }}>
@@ -89,7 +88,7 @@ export default function Cotizador() {
               </div>
             ) : (
               <>
-                <div className="progress" aria-label={`Paso ${paso} de 3`}>
+                <div className="progress" role="img" aria-label={`Paso ${paso} de 3`}>
                   {[1, 2, 3].map((n) => <i key={n} className={n <= paso ? "on" : ""} />)}
                 </div>
                 {paso === 1 && (

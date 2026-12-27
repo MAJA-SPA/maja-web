@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Icon from "./Icon";
 
 /* Vitrina de calidad: piezas interactivas con los patrones que usamos en las apps
    (vidrio sobre fondo de luz, KPI con conteo, gráfico que se dibuja, OTP, switch y login con lámpara). */
@@ -91,7 +92,7 @@ function Dashboard() {
         </aside>
         <div className="vt-main">
           <div className="vt-top">
-            <div><p className="vt-hi">Buenas tardes, equipo</p><p className="vt-sub">Datos de ejemplo · se actualizan en vivo</p></div>
+            <div><p className="vt-hi">Buenas tardes, equipo</p><p className="vt-sub">Datos de ejemplo</p></div>
             <div className="vt-tabs" role="tablist">
               {(Object.keys(TABS) as Tab[]).map((k) => (
                 <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{TABS[k].label}</button>
@@ -121,7 +122,7 @@ function Dashboard() {
                 <circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="8" />
                 <circle cx="42" cy="42" r="34" fill="none" stroke="url(#vtR)" strokeWidth="8" strokeLinecap="round" transform="rotate(-90 42 42)"
                   strokeDasharray={C} strokeDashoffset={vis ? C * (1 - d.ring.v / 100) : C} style={{ transition: "stroke-dashoffset 1.1s cubic-bezier(.23,1,.32,1)" }} />
-                <defs><linearGradient id="vtR"><stop offset="0" stopColor="#3ee6f5" /><stop offset="1" stopColor="#a78bfa" /></linearGradient></defs>
+                <defs><linearGradient id="vtR"><stop offset="0" stopColor="#3ee6f5" /><stop offset="1" stopColor="#b9a7ff" /></linearGradient></defs>
               </svg>
               <strong><CountUp to={d.ring.v} run={vis} suf="%" /></strong>
               <span>{d.ring.t}</span>
@@ -157,7 +158,7 @@ function Otp() {
     <div className="vt-card vt-otp" ref={ref}>
       <div className="vt-room warm" aria-hidden="true"><i /><i /><i /></div>
       <div className={`vt-glass ${ok ? "ok" : ""}`}>
-        <span className="vt-mail" aria-hidden="true">✉</span>
+        <span className="vt-mail"><Icon name="mail" size={20} /></span>
         <p className="vt-otp-t">Revisa tu correo</p>
         <p className="vt-otp-s">Ingresa el código de 4 dígitos</p>
         <div className="vt-codes">
@@ -166,7 +167,7 @@ function Otp() {
               onChange={(e) => set(i, e.target.value)} onKeyDown={(e) => e.key === "Backspace" && !v && i > 0 && refs.current[i - 1]?.focus()} className={v ? "fill" : ""} />
           ))}
         </div>
-        <div className="vt-check" aria-live="polite">{ok ? "✓ Verificado" : ""}</div>
+        <div className="vt-check" aria-live="polite">{ok ? <><Icon name="check" size={16} /> Verificado</> : ""}</div>
         <button className="vt-mini" onClick={play}>Ver de nuevo</button>
       </div>
       <p className="vt-cap"><b>Verificación OTP</b> · escribe cualquier código.</p>
@@ -208,12 +209,12 @@ function Lampara() {
           </svg>
           <span>{luz ? "Toca para apagar" : "Toca la lámpara"}</span>
         </button>
-        <form className="vt-form" onSubmit={(e) => { e.preventDefault(); setMsg("Demo: no se envía nada 🙂"); }}>
+        <form className="vt-form" onSubmit={(e) => { e.preventDefault(); setMsg("Es una demo: no se envía nada"); }}>
           <p className="vt-otp-t">Bienvenido</p>
           <p className="vt-otp-s">Ingresa a tu panel</p>
           <input placeholder="Correo" type="email" disabled={!luz} aria-label="Correo" />
           <input placeholder="Contraseña" type="password" disabled={!luz} aria-label="Contraseña" />
-          <button className="vt-enter" disabled={!luz}>Entrar →</button>
+          <button className="vt-enter" disabled={!luz}>Entrar</button>
           <p className="vt-otp-s" aria-live="polite">{msg || (luz ? "" : "Enciende la luz para entrar")}</p>
         </form>
       </div>
@@ -224,11 +225,10 @@ function Lampara() {
 
 export default function Vitrina() {
   return (
-    <section className="section" id="calidad" data-reveal="">
+    <section className="section" id="calidad">
       <div className="wrap">
-        <p className="eyebrow">Calidad MAJA</p>
         <h2 className="h2">Así se ven las apps que construimos</h2>
-        <p className="lead">Interfaces con vidrio, animaciones y datos en vivo, hechas a la medida. Todo lo de abajo funciona: tócalo y pruébalo.</p>
+        <p className="lead">Todo lo de abajo funciona: tócalo y pruébalo.</p>
         <div className="vt-grid">
           <Dashboard />
           <Otp />

@@ -81,7 +81,6 @@ export default function CuadernoApp() {
   return (
     <section className="section ca" id="antes-despues" ref={ref}>
       <div className="wrap">
-        <p className="eyebrow">Antes y después</p>
         <h2 className="h2">Del cuaderno a tu app</h2>
         <p className="lead">Lo que hoy anotas en un cuaderno, en una planilla o en el WhatsApp, ordenado en un solo lugar y en tu celular. Baja y míralo.</p>
 
@@ -102,7 +101,7 @@ export default function CuadernoApp() {
             </div>
           </div>
 
-          <div className="ca-flecha" aria-hidden="true"><Icon name="arrow" size={22} /></div>
+          <div className="ca-flecha" aria-hidden="true"><i /><i /><i /></div>
 
           <div className="ca-despues">
             <div className="phone ca-phone">

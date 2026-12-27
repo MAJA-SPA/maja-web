@@ -1,97 +1,94 @@
 "use client";
 
-import { useState } from "react";
-import Icon from "./Icon";
-import { FOTOS } from "./contacto";
+import { useRef, useState } from "react";
+import Pantalla, { type IdPantalla } from "./Pantallas";
 
-const SEGMENTOS = {
-  mantenimiento: {
+type Segmento = { tab: string; pantalla: IdPantalla; bajada: string; items: [string, string][] };
+
+const SEGMENTOS: Segmento[] = [
+  {
     tab: "Mantenimiento y minería",
-    foto: FOTOS.mantenimiento,
-    titulo: "Control total de tu faena",
+    pantalla: "panol",
     bajada: "Herramientas, personal y mantenciones desde el celular.",
-    cards: [
-      { icon: "wrench", t: "Pañol e inventario", d: "Quién tiene cada herramienta y qué EPP queda.", ej: "Alerta antes de quedarte sin guantes" },
-      { icon: "users", t: "Personal y acreditación", d: "Cursos, exámenes y documentos al día.", ej: "Aviso 30 días antes de vencer" },
-      { icon: "clipboard", t: "Órdenes de trabajo", d: "Cada trabajo con fotos y firma, y la mantención preventiva agendada.", ej: "Cero OT en papel" },
-      { icon: "camera", t: "Inspecciones y 5S", d: "Checklists en terreno con foto, firma y GPS.", ej: "Adiós a la carpeta de papeles" },
+    items: [
+      ["Pañol e inventario", "Quién tiene cada herramienta y qué EPP queda. Avisa antes de quedarte sin guantes."],
+      ["Personal y acreditación", "Cursos, exámenes y documentos al día, con aviso 30 días antes de vencer."],
+      ["Órdenes de trabajo", "Cada trabajo con fotos y firma, y la mantención preventiva agendada."],
+      ["Inspecciones y 5S", "Checklists en terreno con foto, firma y GPS."],
     ],
   },
-  paradas: {
+  {
     tab: "Paradas de planta",
-    foto: FOTOS.paradas,
-    titulo: "Cientos de personas, pocos días",
-    bajada: "Todo lo que el mandante te pide, sin correr con planillas.",
-    cards: [
-      { icon: "shield", t: "Semáforo \"listo para subir\"", d: "Exámenes, cursos, EPP y pasajes de cada trabajador.", ej: "Ves en rojo quién no sube, una semana antes" },
-      { icon: "chart", t: "Avance en vivo", d: "Cada frente contra el plan, en la TV y en el celular.", ej: "\"Chancador 62 % (plan 70 %)\" en rojo" },
-      { icon: "spark", t: "Informe diario con IA", d: "Fotos y notas de voz se vuelven el informe del día.", ej: "Listo a las 20:00 sin que nadie lo escriba" },
-      { icon: "qr", t: "Herramientas con QR", d: "Suben y bajan registradas, con cuadratura al cierre.", ej: "Sabes qué falta y quién la tenía" },
+    pantalla: "parada",
+    bajada: "Cientos de personas y pocos días: todo lo que el mandante te pide, sin correr con planillas.",
+    items: [
+      ["Semáforo “listo para subir”", "Exámenes, cursos, EPP y pasajes. Ves en rojo quién no sube, una semana antes."],
+      ["Avance en vivo", "Cada frente contra el plan, en la TV y en el celular."],
+      ["Informe diario con IA", "Fotos y notas de voz se vuelven el informe del día, listo a las 20:00."],
+      ["Herramientas con QR", "Suben y bajan registradas, con cuadratura al cierre."],
     ],
   },
-  pymes: {
+  {
     tab: "Pymes",
-    foto: FOTOS.pymes,
-    titulo: "Vende más con lo que ya tienes",
-    bajada: "Comida, ropa, accesorios, talleres: tu negocio en línea.",
-    cards: [
-      { icon: "store", t: "Página web o catálogo", d: "Con WhatsApp, mapa y fotos que venden.", ej: "Lista en una semana" },
-      { icon: "chat", t: "Pedidos por WhatsApp", d: "El cliente arma el carrito y te llega el pedido listo.", ej: "Con tallas, dirección y total" },
-      { icon: "camera", t: "Fotos y videos con IA", d: "Fotos de estudio y Reels a partir de tus fotos del celular.", ej: "Tu producto como en revista" },
-      { icon: "spark", t: "Asistente de ventas 24/7", d: "Responde precios, stock y despacho incluso de noche.", ej: "No pierdes clientes a las 23:00" },
+    pantalla: "tienda",
+    bajada: "Comida, ropa, accesorios, talleres: tu negocio en línea y vendiendo.",
+    items: [
+      ["Página web o catálogo", "Con WhatsApp, mapa y fotos que venden. Lista en una semana."],
+      ["Pedidos por WhatsApp", "El cliente arma el carrito y te llega el pedido con tallas, dirección y total."],
+      ["Fotos y videos con IA", "Fotos de estudio y Reels a partir de las fotos de tu celular."],
+      ["Asistente de ventas 24/7", "Responde precios, stock y despacho, incluso a las 23:00."],
     ],
   },
-  gestion: {
+  {
     tab: "Gestión del negocio",
-    foto: FOTOS.gestion,
-    titulo: "Tu negocio ordenado, sin cuaderno",
-    bajada: "Peluquerías, talleres, centros de estética y servicios: todo en una app.",
-    cards: [
-      { icon: "calendar", t: "Agenda de reservas", d: "Tus clientes reservan hora y pueden dejar un abono.", ej: "Menos horas perdidas por inasistencias" },
-      { icon: "users", t: "Fichas de clientes", d: "Historial, preferencias y datos de contacto de cada cliente.", ej: "Sabes qué se hizo la última vez" },
-      { icon: "chart", t: "Ingresos y egresos", d: "Ventas, gastos y caja del día en un solo lugar.", ej: "Cierre de caja sin calculadora" },
-      { icon: "percent", t: "Comisiones del personal", d: "Cada servicio suma a quien lo hizo, según su porcentaje.", ej: "Pago de comisiones sin discusiones" },
+    pantalla: "agenda",
+    bajada: "Peluquerías, talleres, centros de estética y servicios: todo en una app, sin cuaderno.",
+    items: [
+      ["Agenda de reservas", "Tus clientes reservan hora y pueden dejar un abono."],
+      ["Fichas de clientes", "Historial y preferencias: sabes qué se hizo la última vez."],
+      ["Ingresos y egresos", "Ventas, gastos y cierre de caja sin calculadora."],
+      ["Comisiones del personal", "Cada servicio suma a quien lo hizo, según su porcentaje."],
     ],
   },
-} as const;
-
-type Key = keyof typeof SEGMENTOS;
+];
 
 export default function Segmentos() {
-  const [seg, setSeg] = useState<Key>("mantenimiento");
-  const s = SEGMENTOS[seg];
+  const [n, setN] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const s = SEGMENTOS[n];
+
+  function teclas(e: React.KeyboardEvent) {
+    const paso = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!paso) return;
+    e.preventDefault();
+    const i = (n + paso + SEGMENTOS.length) % SEGMENTOS.length;
+    setN(i);
+    tabs.current[i]?.focus();
+  }
+
   return (
-    <section className="section" id="servicios" data-reveal="">
+    <section className="section" id="servicios">
       <div className="wrap">
-        <div className="seg-head">
-          <div>
-            <p className="eyebrow">Servicios</p>
-            <h2 className="h2">¿Qué tipo de empresa eres?</h2>
-          </div>
-          <div className="tabs" role="tablist" aria-label="Tipo de empresa">
-            {(Object.keys(SEGMENTOS) as Key[]).map((k) => (
-              <button key={k} type="button" role="tab" className="tab" aria-selected={seg === k} onClick={() => setSeg(k)}>
-                {SEGMENTOS[k].tab}
+        <h2 className="h2">¿Qué tipo de empresa eres?</h2>
+        <div className="seg">
+          <div className="seg-tabs" role="tablist" aria-label="Tipo de empresa" onKeyDown={teclas}>
+            {SEGMENTOS.map((x, i) => (
+              <button key={x.tab} ref={(el) => { tabs.current[i] = el; }} id={`seg-t${i}`} type="button" role="tab" aria-selected={i === n} aria-controls="seg-panel" tabIndex={i === n ? 0 : -1} onClick={() => setN(i)}>
+                <i aria-hidden="true" />{x.tab}
               </button>
             ))}
           </div>
-        </div>
-        <div className="seg-grid" key={seg}>
-          <div className="seg-photo" style={{ backgroundImage: `url(${s.foto})` }} role="img" aria-label={s.titulo}>
-            <div className="seg-photo-txt">
-              <h3>{s.titulo}</h3>
-              <p>{s.bajada}</p>
+          <div className="seg-panel" id="seg-panel" role="tabpanel" aria-labelledby={`seg-t${n}`}>
+            <div className="seg-escena">
+              <div className="phone" aria-hidden="true"><Pantalla id={s.pantalla} key={s.pantalla} /></div>
+              <p>Pantalla de ejemplo, con datos ficticios</p>
             </div>
-          </div>
-          <div className="cards">
-            {s.cards.map((c, i) => (
-              <div className="card" key={c.t} style={{ animationDelay: `${i * 60}ms` }}>
-                <span className="ico"><Icon name={c.icon} /></span>
-                <h4>{c.t}</h4>
-                <p>{c.d}</p>
-                <p className="ej">{c.ej}</p>
-              </div>
-            ))}
+            <div className="seg-lista" key={n}>
+              <p className="seg-bajada">{s.bajada}</p>
+              <dl>
+                {s.items.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
+              </dl>
+            </div>
           </div>
         </div>
       </div>
