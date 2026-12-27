@@ -5,7 +5,8 @@ Sitio de MAJA: apps y páginas web para contratistas mineros, mantenimiento indu
 ## Stack
 
 - **Next.js** (App Router) — una sola página estática.
-- **Lenis** (scroll suave) y **GSAP** (aparición de secciones), desactivados si el visitante prefiere menos movimiento.
+- **Portada 3D** — motor WebGL2 propio en `components/pixeles/` (sin librerías ni archivos 3D). `modelos.ts` arma la faena, la tienda y el celular con cubos; `motor.ts` los dibuja. Si el equipo no soporta WebGL2 se muestra el plano técnico (`PlantaViva.tsx`).
+- **Lenis** (scroll suave) y **GSAP** (títulos, cuaderno y capturas), desactivados si el visitante prefiere menos movimiento.
 - **Supabase** — el formulario guarda las solicitudes en la tabla `contactos` del proyecto *Maja-Principal*. La web solo puede **insertar**, no leer.
 - **Vercel** — publicación automática con cada cambio en `main`.
 
@@ -14,9 +15,12 @@ Sitio de MAJA: apps y páginas web para contratistas mineros, mantenimiento indu
 | Qué | Archivo |
 |---|---|
 | Textos y secciones | `app/page.tsx` |
-| WhatsApp y correo | `components/contacto.ts` |
-| Formulario | `components/ContactForm.tsx` |
-| Botón flotante | `components/WhatsAppFab.tsx` |
+| WhatsApp, correo, redes y cupos del mes | `components/contacto.ts` |
+| Menú y franja del diagnóstico gratis | `components/Navegacion.tsx` |
+| Servicios por tipo de empresa | `components/Segmentos.tsx` |
+| Pantallas dentro de los celulares | `components/Pantallas.tsx` |
+| Formulario | `components/Cotizador.tsx` |
+| Botón flotante | `components/Extras.tsx` |
 | Título, descripción y vista previa en redes | `app/layout.tsx`, `public/og.png` |
 | Colores globales, hover y celular | `app/globals.css` |
 

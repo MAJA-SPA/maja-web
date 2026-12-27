@@ -21,6 +21,15 @@ const grotesk = localFont({
 const description =
   "Desarrollo de páginas web, apps y sistemas a medida en Iquique. Para pymes, empresas de mantenimiento y contratistas mineros de todo Chile. Diagnóstico gratis y prototipo en 48 horas.";
 
+// Letra manuscrita del cuaderno en "Del cuaderno a tu app".
+const mano = localFont({
+  src: "../node_modules/@fontsource/reenie-beanie/files/reenie-beanie-latin-400-normal.woff2",
+  weight: "400",
+  variable: "--font-mano",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -64,11 +73,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
 
-export const viewport: Viewport = { themeColor: "#070B14" };
+export const viewport: Viewport = { themeColor: "#05070F" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-CL" className={`${inter.variable} ${grotesk.variable}`}>
+    <html lang="es-CL" className={`${inter.variable} ${grotesk.variable} ${mano.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(negocioJsonLd())} />
         {children}

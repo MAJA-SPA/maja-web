@@ -13,18 +13,10 @@ export const REDES = [
 /** Cupos de diagnóstico gratis que se muestran en la web. Actualízalo a mano para que siempre sea real. */
 export const CUPOS = 5;
 export const MES_CUPOS = "diciembre";
+/** Último día en que se muestran los cupos (AAAA-MM-DD). Después la web solo dice "Diagnóstico gratis". */
+export const CUPOS_HASTA = "2026-12-31";
 
 export function linkWhatsApp(wa: string, corto: string, extra = "") {
   const texto = `Hola ${corto}, vengo de la web de MAJA y quiero cotizar${extra ? `. ${extra}` : ""}`;
   return `https://wa.me/${wa}?text=${encodeURIComponent(texto)}`;
 }
-
-/** Fotos con licencia libre de Unsplash (uso comercial permitido, sin atribución obligatoria). */
-const u = (id: string, w = 1600) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
-export const FOTOS = {
-  hero: u("photo-1523848309072-c199db53f137", 2000),
-  mantenimiento: u("photo-1517089152318-42ec560349c0", 1400),
-  paradas: u("photo-1622645636770-11fbf0611463", 1400),
-  pymes: u("photo-1531058240690-006c446962d8", 1400),
-  gestion: u("photo-1531058240690-006c446962d8", 1400),
-};
