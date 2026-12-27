@@ -8,7 +8,7 @@ import { SplitText } from "gsap/SplitText";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-/** Scroll suave, títulos que suben por línea e imágenes que se arman píxel a píxel. Respeta reduced motion. */
+/** Scroll suave, títulos que suben por línea e imágenes que se descubren. Respeta reduced motion. */
 export default function Motion() {
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -35,21 +35,20 @@ export default function Motion() {
         });
       });
 
-      // Cortina de píxeles sobre las capturas de los casos.
-      const cortinas = gsap.utils.toArray<HTMLElement>("[data-pixelar]").map((el) => {
-        const cortina = document.createElement("span");
-        cortina.className = "cortina";
-        cortina.setAttribute("aria-hidden", "true");
-        cortina.append(...Array.from({ length: 96 }, () => document.createElement("i")));
-        el.append(cortina);
-        gsap.to(cortina.children, { scale: 0, duration: 0.35, ease: "power2.in", stagger: { amount: 0.9, from: "random" }, scrollTrigger: { trigger: el, start: "top 70%", once: true }, onComplete: () => cortina.remove() });
-        return cortina;
+      // Las capturas se descubren de abajo hacia arriba.
+      gsap.utils.toArray<HTMLElement>("[data-revelar]").forEach((el) => {
+        gsap.from(el, { clipPath: "inset(100% 0% 0% 0%)", y: 60, duration: 1.4, ease: "expo.out", clearProps: "clipPath,transform", scrollTrigger: { trigger: el, start: "top 82%", once: true } });
       });
+      // Al pasar por cada pieza, la luz la recorre de un lado al otro.
+      gsap.utils.toArray<HTMLElement>(".pieza").forEach((el) => {
+        gsap.fromTo(el, { "--luz": 0, y: 50 }, { "--luz": 1, y: -50, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 } });
+      });
+      // La luz recorre los pasos.
+      gsap.fromTo(".pasos", { "--luz": 0 }, { "--luz": 1, ease: "none", scrollTrigger: { trigger: ".pasos", start: "top 80%", end: "bottom 45%", scrub: 0.6 } });
 
       return () => {
         vivo = false;
         cortes.forEach((c) => c.revert());
-        cortinas.forEach((c) => c.remove());
         gsap.ticker.remove(tick);
         lenis.destroy();
       };

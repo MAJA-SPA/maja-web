@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Icon from "./Icon";
+import Pieza from "./Pieza";
 
 const clp = (n: number) => "$" + Math.round(n).toLocaleString("es-CL");
 
@@ -16,34 +17,6 @@ function Slider({ label, value, min, max, step, set, fmt = String }: SliderProps
   );
 }
 
-/** Cada píxel es una cantidad fija de plata: la pérdida se ve, no solo se lee. */
-function Montones({ mensual, unidad }: { mensual: number; unidad: number }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const cv = ref.current;
-    const ctx = cv?.getContext("2d");
-    if (!cv || !ctx) return;
-    const total = Math.round(mensual / unidad);
-    const pintar = () => {
-      const dpr = Math.min(2, devicePixelRatio), w = cv.clientWidth, h = cv.clientHeight;
-      cv.width = w * dpr;
-      cv.height = h * dpr;
-      ctx.scale(dpr, dpr);
-      const paso = 14, cols = Math.floor((w + 3) / paso), filas = Math.floor((h + 3) / paso);
-      for (let i = 0; i < cols * filas; i++) {
-        const x = Math.floor(i / filas), y = filas - 1 - (i % filas);
-        ctx.fillStyle = i >= total ? "#11162b" : i < total / 2 ? "#3ee6f5" : "#7c5cff";
-        ctx.fillRect(x * paso, y * paso, 11, 11);
-      }
-    };
-    pintar();
-    const ro = new ResizeObserver(pintar);
-    ro.observe(cv);
-    return () => ro.disconnect();
-  }, [mensual, unidad]);
-  return <canvas ref={ref} className="montones" aria-hidden="true" />;
-}
-
 export default function Calculadora() {
   const [perdidas, setPerdidas] = useState(2);
   const [valor, setValor] = useState(40000);
@@ -51,8 +24,6 @@ export default function Calculadora() {
   const [costoHora, setCostoHora] = useState(8000);
 
   const mensual = perdidas * valor + horas * 4.3 * costoHora;
-  // La escala crece con el monto para que los píxeles siempre quepan.
-  const unidad = [2000, 5000, 10000, 20000, 50000, 100000, 200000].find((u) => mensual / u <= 200) ?? 200000;
 
   return (
     <section className="section" id="calculadora">
@@ -68,13 +39,14 @@ export default function Calculadora() {
           </div>
         </div>
         <div className="calc-res">
+          <Pieza n="cronometro" />
           <p>Pierdes cerca de</p>
           <p className="big" aria-live="polite">{clp(mensual)}</p>
           <p>al mes, <strong>{clp(mensual * 12)}</strong> al año.</p>
-          <Montones mensual={mensual} unidad={unidad} />
+          <div className="calc-barra" aria-hidden="true"><i /></div>
           <p className="leyenda"><i /> Lo que recuperas si una app te ayuda con solo la mitad: <strong>{clp(mensual / 2)} al mes</strong></p>
           <a href="#cotizar" className="btn btn-primary">Quiero dejar de perder <Icon name="arrow" size={18} /></a>
-          <p className="small">Cada píxel son {clp(unidad)}. Estimación simple con tus números; no incluye multas, atrasos ni horas extra.</p>
+          <p className="small">Estimación simple con tus números; no incluye multas, atrasos ni horas extra.</p>
         </div>
       </div>
     </section>

@@ -53,7 +53,7 @@ export default function Cotizador() {
   }
 
   return (
-    <section className="section campo cian" id="cotizar">
+    <section className="section campo" id="cotizar">
       <div className="wrap">
         <div className="quote">
           <div>

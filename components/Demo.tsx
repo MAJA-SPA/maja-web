@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Icon from "./Icon";
+import Pieza from "./Pieza";
 
 type Herramienta = { id: string; nombre: string; estado: "Disponible" | "Prestada"; quien?: string };
 type Epp = { nombre: string; stock: number; minimo: number; unidad: string };
@@ -79,6 +80,7 @@ export default function Demo() {
   return (
     <section className="section" id="demo">
       <div className="wrap">
+        <Pieza n="placa" className="al-titulo" />
         <h2 className="h2">Así funciona una app de pañol</h2>
         <p className="lead">Elige un trabajador, presta herramientas, entrega EPP o escanea un QR. Es una demo: nada se guarda.</p>
 

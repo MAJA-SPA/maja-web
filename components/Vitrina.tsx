@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
+import Pieza from "./Pieza";
 
 /* Vitrina de calidad: piezas interactivas con los patrones que usamos en las apps
    (vidrio sobre fondo de luz, KPI con conteo, gráfico que se dibuja, OTP, switch y login con lámpara). */
@@ -112,9 +113,9 @@ function Dashboard() {
             <div className="vt-chart">
               <span className="vt-lbl">Últimos 12 meses</span>
               <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
-                <defs><linearGradient id="vtA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3ee6f5" stopOpacity=".35" /><stop offset="1" stopColor="#3ee6f5" stopOpacity="0" /></linearGradient></defs>
+                <defs><linearGradient id="vtA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6fe3f1" stopOpacity=".35" /><stop offset="1" stopColor="#6fe3f1" stopOpacity="0" /></linearGradient></defs>
                 <path d={area} fill="url(#vtA)" className="vt-area" />
-                <path d={line} fill="none" stroke="#3ee6f5" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" pathLength={1} className={vis ? "vt-line run" : "vt-line"} />
+                <path d={line} fill="none" stroke="#6fe3f1" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" pathLength={1} className={vis ? "vt-line run" : "vt-line"} />
               </svg>
             </div>
             <div className="vt-ring">
@@ -122,7 +123,7 @@ function Dashboard() {
                 <circle cx="42" cy="42" r="34" fill="none" stroke="rgba(255,255,255,.1)" strokeWidth="8" />
                 <circle cx="42" cy="42" r="34" fill="none" stroke="url(#vtR)" strokeWidth="8" strokeLinecap="round" transform="rotate(-90 42 42)"
                   strokeDasharray={C} strokeDashoffset={vis ? C * (1 - d.ring.v / 100) : C} style={{ transition: "stroke-dashoffset 1.1s cubic-bezier(.23,1,.32,1)" }} />
-                <defs><linearGradient id="vtR"><stop offset="0" stopColor="#3ee6f5" /><stop offset="1" stopColor="#b9a7ff" /></linearGradient></defs>
+                <defs><linearGradient id="vtR"><stop offset="0" stopColor="#6fe3f1" /><stop offset="1" stopColor="#aeb6c4" /></linearGradient></defs>
               </svg>
               <strong><CountUp to={d.ring.v} run={vis} suf="%" /></strong>
               <span>{d.ring.t}</span>
@@ -227,6 +228,7 @@ export default function Vitrina() {
   return (
     <section className="section" id="calidad">
       <div className="wrap">
+        <Pieza n="portatil" className="al-titulo" />
         <h2 className="h2">Así se ven las apps que construimos</h2>
         <p className="lead">Todo lo de abajo funciona: tócalo y pruébalo.</p>
         <div className="vt-grid">

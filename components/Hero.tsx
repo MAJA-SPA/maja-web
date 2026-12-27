@@ -2,18 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon";
-import Pantalla from "./Pantallas";
-import PlantaViva from "./PlantaViva";
-import type { Encuadre } from "./pixeles/motor";
 
-/* Portada: una faena hecha de píxeles se convierte en tienda y termina dentro de un celular
-   a medida que bajas. Con el mouse alumbras la planta y lees sus sensores (lecturas de ejemplo). */
-
-const SENSORES = [
-  { id: "CH-01", nombre: "Chancador", lectura: "Vibración 4,2 mm/s", alerta: false, en: [-38, 25, 0] },
-  { id: "ML-02", nombre: "Molino", lectura: "Descanso a 71 °C", alerta: true, en: [7, 23, 2] },
-  { id: "BC-04", nombre: "Bomba", lectura: "Presión 3,8 bar", alerta: false, en: [32, 6, 13] },
-] as const;
+/* Portada: una toma de cine que avanza con el scroll. La cámara sigue la línea de luz desde el
+   casco hasta el celular. Son cuadros ya renderizados (public/portada), así corre igual en cualquier equipo. */
 
 const ESTADOS = [
   ["Tu faena", "Pañol, personal y paradas"],
@@ -21,150 +12,152 @@ const ESTADOS = [
   ["En tu celular", "Todo junto y al día"],
 ] as const;
 
+const CUADROS = { d: 177, m: 129 } as const;
+/** Cuadros vecinos que se mantienen abiertos; más allá quedan solo los de referencia, para cuidar la memoria. */
+const VECINOS = 9, REFERENCIA = 16;
 const lim = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
-/** Avance del scroll (0 a 1) a estado del modelo (0 faena, 1 tienda, 2 celular), con pausas en cada uno. */
-const aEstado = (s: number) => lim((s - 0.05) / 0.34) + lim((s - 0.5) / 0.34);
+/** Avance del scroll (0 a 1) a posición de la cámara (0 casco, 1 negocio, 2 celular), con pausas en cada parada. */
+const aToma = (s: number) => lim((s - 0.04) / 0.38) + lim((s - 0.5) / 0.38);
 
 export default function Hero() {
   const seccion = useRef<HTMLElement>(null);
   const lienzo = useRef<HTMLCanvasElement>(null);
+  const escena = useRef<HTMLDivElement>(null);
   const texto = useRef<HTMLDivElement>(null);
-  const app = useRef<HTMLDivElement>(null);
-  const puntos = useRef<(HTMLDivElement | null)[]>([]);
-  const [modo, setModo] = useState<"cargando" | "3d" | "quieto" | "plano">("cargando");
   const [estado, setEstado] = useState(0);
 
   useEffect(() => {
-    const sec = seccion.current, cv = lienzo.current, tx = texto.current, ap = app.current;
-    if (!sec || !cv || !tx || !ap) return;
-    const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fino = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    let vivo = true, raf = 0, limpiar = () => {};
+    const sec = seccion.current, cv = lienzo.current, es = escena.current, tx = texto.current;
+    const ctx = cv?.getContext("2d");
+    if (!sec || !cv || !es || !tx || !ctx || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const fino = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const chica = matchMedia("(max-width: 960px)");
+    const fijas = Array.from(es.querySelectorAll<HTMLElement>("picture"));
+    let vivo = true, raf = 0, visible = true, p = -1, act = 0, sucio = true, tanda = 0, actual = 0, pintado = -1;
+    let archivos: (Blob | undefined)[] = [];
+    let cuadros = new Map<number, ImageBitmap>();
+    const abriendo = new Set<number>();
+    const mouse = [0, 0], meta = [0, 0];
 
-    (async () => {
-      let motor;
-      try {
-        const { crearMotor } = await import("./pixeles/motor");
-        if (!vivo) return;
-        motor = crearMotor(cv);
-      } catch { /* sin WebGL2: queda el plano técnico */ }
-      if (!vivo) return;
-      if (!motor) return setModo("plano");
-      const m = motor;
-      setModo(quieto ? "quieto" : "3d");
+    const abrir = async (i: number, id: number) => {
+      const blob = archivos[i];
+      if (!blob || cuadros.has(i) || abriendo.has(i)) return;
+      abriendo.add(i);
+      const b = await createImageBitmap(blob).catch(() => null);
+      if (id !== tanda || !vivo) return b?.close();
+      abriendo.delete(i);
+      if (b) { cuadros.set(i, b); sucio = true; }
+    };
+    /** Abre los cuadros cercanos a la posición y cierra los que quedaron lejos. */
+    const ventana = (c: number) => {
+      for (const [i, b] of cuadros) if (i % REFERENCIA && Math.abs(i - c) > VECINOS + 3) { b.close(); cuadros.delete(i); }
+      for (let k = 0; k <= VECINOS; k++) { abrir(c + k, tanda); abrir(c - k, tanda); }
+    };
 
-      let dpr = Math.min(devicePixelRatio, fino ? 1.75 : 1.5);
-      let ancho = 0, alto = 0, visible = true, p = 0, act = 0, inicio = 0;
-      const mouse: [number, number] = [0, 0], meta: [number, number] = [0, 0];
-      let foco = 0, metaFoco = 0;
-      const medir = () => {
-        ancho = cv.clientWidth;
-        alto = cv.clientHeight;
-        cv.width = Math.round(ancho * dpr);
-        cv.height = Math.round(alto * dpr);
-      };
-      const encuadre = (): Encuadre => {
-        if (ancho > 960) return { dx: ancho > 1700 ? 0.5 : 0.45, dy: -0.04, fx: ancho > 1700 ? 0.54 : 0.6, fy: 0.84 };
-        // En celular la escena parte abajo y se queda con toda la pantalla cuando el texto se va.
-        const k = lim((p - 0.15) / 0.5);
-        return { dx: 0, dy: -0.4 + 0.4 * k, fx: 0.95, fy: 0.5 + 0.24 * k };
-      };
-
-      const cuadro = (ms: number) => {
-        inicio ||= ms;
-        const t = (ms - inicio) / 1000;
-        const r = sec.getBoundingClientRect();
-        const s = quieto ? 0 : lim(-r.top / Math.max(1, r.height - alto));
-        p = aEstado(s);
-        mouse[0] += (meta[0] - mouse[0]) * 0.1;
-        mouse[1] += (meta[1] - mouse[1]) * 0.1;
-        foco += (metaFoco - foco) * 0.08;
-        m.dibujar({ p, entrada: quieto ? 1 : lim(t / 2.4), t: quieto ? 4 : t, mouse, foco }, encuadre());
-
-        if (ancho <= 960) {
-          const o = 1 - lim(p / 0.35);
-          tx.style.opacity = String(o);
-          tx.style.visibility = o ? "visible" : "hidden";
-        } else tx.style.opacity = tx.style.visibility = "";
-
-        // La app de verdad aparece justo encima de la pantalla hecha de cubos.
-        const ver = lim((p - 1.86) / 0.12);
-        ap.style.opacity = String(ver);
-        if (ver) {
-          const [a, b] = m.pantalla();
-          ap.style.transform = `translate(${a[0] * ancho}px, ${a[1] * alto}px) scale(${((b[0] - a[0]) * ancho) / 280})`;
+    // Primero unos pocos cuadros repartidos y después el resto: la toma responde desde el comienzo.
+    const cargar = async () => {
+      const id = ++tanda, set = chica.matches ? "m" : "d", n = CUADROS[set];
+      cuadros.forEach((c) => c.close());
+      cuadros = new Map();
+      abriendo.clear();
+      archivos = new Array(n);
+      const orden = [...new Set([16, 8, 4, 2, 1].flatMap((paso) => Array.from({ length: Math.ceil(n / paso) }, (_, i) => i * paso)))];
+      const uno = async () => {
+        for (let i = orden.shift(); i !== undefined; i = orden.shift()) {
+          try {
+            const r = await fetch(`/portada/${set}/${String(i).padStart(3, "0")}.webp`);
+            if (!r.ok) continue;
+            const b = await r.blob();
+            if (!vivo || id !== tanda) return;
+            archivos[i] = b;
+            if (i % REFERENCIA === 0 || Math.abs(i - actual) <= VECINOS) abrir(i, id);
+          } catch { /* si falta un cuadro se usa el más cercano */ }
         }
+      };
+      await Promise.all(Array.from({ length: 6 }, uno));
+    };
 
-        const etiquetas = (t > 2 || quieto) && p < 0.04;
-        let cerca = -1, mejor = 0.2;
-        const pos = SENSORES.map(({ en }) => m.proyectar(en[0], en[1], en[2]));
-        if (foco > 0.4) pos.forEach(([x, y], i) => {
-          const d = Math.hypot((x * 2 - 1 - mouse[0]) * (ancho / alto), 1 - y * 2 - mouse[1]);
-          if (d < mejor) { mejor = d; cerca = i; }
-        });
-        puntos.current.forEach((el, i) => {
-          if (!el) return;
-          el.style.transform = `translate(${pos[i][0] * ancho}px, ${pos[i][1] * alto}px)`;
-          el.classList.toggle("ver", etiquetas);
-          el.classList.toggle("abierto", cerca === i || (cerca < 0 && SENSORES[i].alerta));
-        });
+    const medir = () => {
+      const dpr = Math.min(devicePixelRatio, 1.5);
+      cv.width = Math.round(cv.clientWidth * dpr);
+      cv.height = Math.round(cv.clientHeight * dpr);
+      sucio = true;
+    };
+    const pintar = (img: ImageBitmap) => {
+      const k = Math.max(cv.width / img.width, cv.height / img.height), w = img.width * k, h = img.height * k;
+      ctx.drawImage(img, (cv.width - w) * (chica.matches ? 0.5 : 0.7), (cv.height - h) * 0.6, w, h);
+    };
+    const cercano = (c: number) => {
+      let mejor = -1;
+      for (const i of cuadros.keys()) if (mejor < 0 || Math.abs(i - c) < Math.abs(mejor - c)) mejor = i;
+      return mejor;
+    };
 
+    const cuadro = () => {
+      raf = 0;
+      const r = sec.getBoundingClientRect();
+      const s = lim(-r.top / Math.max(1, r.height - innerHeight));
+      const destino = aToma(s);
+      const antes = p;
+      p = p < 0 ? destino : p + (destino - p) * 0.16;
+      if (Math.abs(destino - p) < 0.0005) p = destino;
+      if (p !== antes || sucio) {
+        const c = Math.round((p / 2) * (CUADROS[chica.matches ? "m" : "d"] - 1));
+        if (c !== actual) { actual = c; ventana(c); }
+        const i = cercano(c);
+        if (i >= 0 && (sucio || i !== pintado)) { pintar(cuadros.get(i)!); pintado = i; }
+        sucio = false;
+        // En cada parada entra la foto en alta resolución.
+        fijas.forEach((el, n) => { el.style.opacity = String(i >= 0 ? lim(1.4 - Math.abs(p - n) / 0.008) : lim(1.5 - Math.abs(p - n) * 2)); });
+        // El titular se retira para dejar pasar la toma y vuelve al subir.
+        const o = 1 - lim(p / 0.28);
+        tx.style.opacity = String(o);
+        tx.style.visibility = o ? "visible" : "hidden";
         const e = Math.round(p);
         if (e !== act) { act = e; setEstado(e); }
-      };
-
-      // Si el equipo no da abasto, baja la resolución antes que la fluidez.
-      let previo = 0, lentos = 0;
-      const bucle = (ms: number) => {
-        raf = 0;
-        if (previo && ms - previo < 200) lentos = lim(lentos + (ms - previo > 26 ? 1 : -1), 0, 40);
-        if (lentos === 40 && dpr > 0.8) { dpr = Math.max(0.8, dpr * 0.75); lentos = 0; medir(); }
-        previo = ms;
-        cuadro(ms);
-        if (visible && !quieto) raf = requestAnimationFrame(bucle);
-      };
-      const seguir = () => { if (!raf) raf = requestAnimationFrame(bucle); };
-      const mover = (e: PointerEvent) => {
-        const r = cv.getBoundingClientRect();
-        meta[0] = ((e.clientX - r.left) / r.width) * 2 - 1;
-        meta[1] = 1 - ((e.clientY - r.top) / r.height) * 2;
-        metaFoco = 1;
-      };
-      const salir = () => { metaFoco = 0; };
-
-      medir();
-      seguir();
-      const ro = new ResizeObserver(() => { medir(); seguir(); });
-      ro.observe(cv);
-      const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; previo = 0; if (visible) seguir(); });
-      io.observe(sec);
-      if (fino && !quieto) {
-        sec.addEventListener("pointermove", mover, { passive: true });
-        sec.addEventListener("pointerleave", salir);
+        sec.style.setProperty("--p", String(p / 2));
       }
-      limpiar = () => {
-        ro.disconnect();
-        io.disconnect();
-        sec.removeEventListener("pointermove", mover);
-        sec.removeEventListener("pointerleave", salir);
-      };
-    })();
+      if (fino) {
+        mouse[0] += (meta[0] - mouse[0]) * 0.05;
+        mouse[1] += (meta[1] - mouse[1]) * 0.05;
+        es.style.transform = `translate3d(${mouse[0] * -12}px, ${mouse[1] * -7}px, 0) scale(1.025)`;
+      }
+      if (visible) raf = requestAnimationFrame(cuadro);
+    };
+    const mover = (e: PointerEvent) => { meta[0] = (e.clientX / innerWidth) * 2 - 1; meta[1] = (e.clientY / innerHeight) * 2 - 1; };
 
-    return () => { vivo = false; cancelAnimationFrame(raf); limpiar(); };
+    medir();
+    raf = requestAnimationFrame(cuadro);
+    const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const espera = ahorro ? 0 : window.setTimeout(cargar, 300);
+    const ro = new ResizeObserver(medir);
+    ro.observe(cv);
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(cuadro); });
+    io.observe(sec);
+    if (!ahorro) chica.addEventListener("change", cargar);
+    if (fino) sec.addEventListener("pointermove", mover, { passive: true });
+    return () => {
+      vivo = false;
+      clearTimeout(espera);
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+      chica.removeEventListener("change", cargar);
+      sec.removeEventListener("pointermove", mover);
+      cuadros.forEach((c) => c.close());
+    };
   }, []);
 
   return (
-    <header className={`hero ${modo}`} id="inicio" ref={seccion}>
+    <header className="hero" id="inicio" ref={seccion}>
       <div className="hero-fijo">
-        {modo === "plano" && <PlantaViva />}
-        <canvas ref={lienzo} className="hero-lienzo" aria-hidden="true" />
-        <div className="hero-capa" aria-hidden="true">
-          <div className="hero-app" ref={app}><Pantalla id="hoy" /></div>
-          {SENSORES.map((s, i) => (
-            <div key={s.id} className={`sensor${s.alerta ? " alerta" : ""}`} ref={(el) => { puntos.current[i] = el; }}>
-              <i />
-              <p><b>{s.nombre} {s.id}</b>{s.lectura}<small>Lectura de ejemplo</small></p>
-            </div>
+        <div className="hero-escena" ref={escena} aria-hidden="true">
+          <canvas ref={lienzo} />
+          {[0, 1, 2].map((i) => (
+            <picture key={i}>
+              <source media="(max-width: 960px)" srcSet={`/portada/hd/m${i}.webp`} />
+              <img src={`/portada/hd/d${i}.webp`} alt="" fetchPriority={i ? "low" : "high"} decoding="async" />
+            </picture>
           ))}
         </div>
         <div className="wrap hero-in">
@@ -178,8 +171,9 @@ export default function Hero() {
           </div>
         </div>
         <ol className="hero-estados" aria-hidden="true">
-          {ESTADOS.map(([t, d], i) => <li key={t} className={i === estado ? "on" : ""}><i /><span><strong>{t}</strong>{d}</span></li>)}
+          {ESTADOS.map(([t, d], i) => <li key={t} className={i === estado ? "on" : ""}><strong>{t}</strong>{d}</li>)}
         </ol>
+        <p className={`hero-nota${estado === 2 ? " on" : ""}`} aria-hidden="true">Pantalla de ejemplo, con datos ficticios</p>
       </div>
     </header>
   );
