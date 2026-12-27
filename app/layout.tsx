@@ -5,16 +5,10 @@ import "./globals.css";
 import { SITE_URL, jsonLd, negocioJsonLd } from "@/components/seo";
 
 // Fuentes alojadas en el propio sitio (sin depender de Google Fonts).
-const inter = localFont({
-  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+const geist = localFont({
+  src: "../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
   weight: "100 900",
-  variable: "--font-inter",
-  display: "swap",
-});
-const grotesk = localFont({
-  src: "../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
-  weight: "300 700",
-  variable: "--font-grotesk",
+  variable: "--font-geist",
   display: "swap",
 });
 
@@ -73,11 +67,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
 
-export const viewport: Viewport = { themeColor: "#05070F" };
+export const viewport: Viewport = { themeColor: "#020306" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-CL" className={`${inter.variable} ${grotesk.variable} ${mano.variable}`}>
+    <html lang="es-CL" className={`${geist.variable} ${mano.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(negocioJsonLd())} />
         {children}

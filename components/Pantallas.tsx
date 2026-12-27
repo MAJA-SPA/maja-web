@@ -3,17 +3,15 @@ import Icon from "./Icon";
 /** Pantallas de ejemplo que se muestran dentro de los celulares de la web. Nombres y cifras ficticios. */
 export type IdPantalla = "panol" | "parada" | "tienda" | "agenda" | "hoy";
 
-/** Productos de la tienda dibujados en píxeles de 9 × 9. */
-const DIBUJOS: Record<string, string[]> = {
-  Polerón: ["..#...#..", ".##.#.##.", "#########", "#########", "##.###.##", "##.###.##", "...###...", "..#####..", "..#####.."],
-  Gorro: ["....#....", "...###...", "..#####..", ".#######.", ".#######.", ".#######.", ".........", "#########", "#########"],
-  Funda: ["..#####..", ".##...##.", ".#.##..#.", ".#.##..#.", ".#.....#.", ".#######.", ".#######.", ".#######.", "..#####.."],
-  Cargador: ["...#.#...", "...#.#...", "..#####..", "..#####..", "..#####..", "...###...", "....#....", "....#..#.", "....####."],
+const DIBUJOS: Record<string, string> = {
+  Polerón: "M17 8c2 4 12 4 14 0l9 5 4 19-7 2-2-9v17H13V25l-2 9-7-2 4-19zM19 30h10v7H19z",
+  Gorro: "M9 31c0-12 6-19 15-19s15 7 15 19M7 31h34v8H7zM24 12V8M15 31v8M24 31v8M33 31v8",
+  Funda: "M15 5h18a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zM16 10h9v9h-9zM20.5 14.5h.01",
+  Cargador: "M15 14h18v10a9 9 0 0 1-18 0zM20 14V7M28 14V7M24 33v4a5 5 0 0 0 10 0",
 };
 
 function Dibujo({ de }: { de: string }) {
-  const d = DIBUJOS[de].map((f, y) => [...f].map((c, x) => (c === "#" ? `M${x} ${y}h1v1h-1z` : "")).join("")).join("");
-  return <svg viewBox="0 0 9 9" width={48} height={48} shapeRendering="crispEdges" aria-hidden="true"><path d={d} fill="#05070f" /></svg>;
+  return <svg viewBox="0 0 48 48" width={46} height={46} fill="none" stroke="#e9ecf3" strokeWidth={1.6} strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d={DIBUJOS[de]} /></svg>;
 }
 
 export default function Pantalla({ id }: { id: IdPantalla }) {
@@ -27,7 +25,7 @@ export default function Pantalla({ id }: { id: IdPantalla }) {
         <div className="row"><span>Esmeril #0212</span><strong style={{ color: "var(--green)" }}>Disponible</strong></div>
         <div className="row"><span>Arnés #0098</span><strong style={{ color: "var(--green)" }}>Disponible</strong></div>
         <div className="row"><span>Overol talla L</span><strong>3 un.</strong></div>
-        <div className="row" style={{ justifyContent: "center", gap: 10, background: "#3ee6f5", color: "#05070f", fontWeight: 600 }}><Icon name="qr" size={18} /> Escanear herramienta</div>
+        <div className="row" style={{ justifyContent: "center", gap: 10, background: "#f3f4f8", color: "#0b0d13", fontWeight: 600 }}><Icon name="qr" size={18} /> Escanear herramienta</div>
         <p className="scr-foot">Aviso enviado a bodega y supervisión</p>
       </div>
     );
@@ -54,7 +52,7 @@ export default function Pantalla({ id }: { id: IdPantalla }) {
           <div className="row" key={h}><span><b className="hora">{h}</b> {n}</span><span className={`pill pill-${c}`}>{e}</span></div>
         ))}
         <div className="scr-caja"><span>Caja de hoy</span><strong>$184.500</strong></div>
-        <div className="row"><span>Comisión Antonia</span><strong style={{ color: "var(--lav)" }}>$36.900</strong></div>
+        <div className="row"><span>Comisión Antonia</span><strong style={{ color: "var(--cyan)" }}>$36.900</strong></div>
         <p className="scr-foot">Recordatorio enviado a cada clienta</p>
       </div>
     );
@@ -79,9 +77,9 @@ export default function Pantalla({ id }: { id: IdPantalla }) {
     <div className="screen" key={id}>
       <div className="scr-top"><span className="scr-title">Tienda Luna</span><span className="pill pill-green">Abierto</span></div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-        {[["Polerón", "$19.990", "#3ee6f5"], ["Gorro", "$8.990", "#b9a7ff"], ["Funda", "$6.990", "#fbbf6a"], ["Cargador", "$12.990", "#4ade80"]].map(([n, p, c]) => (
-          <div key={n} style={{ background: "#1b2340", borderRadius: 6, padding: 8 }}>
-            <div style={{ height: 78, borderRadius: 4, background: c, display: "grid", placeItems: "center" }}><Dibujo de={n} /></div>
+        {[["Polerón", "$19.990"], ["Gorro", "$8.990"], ["Funda", "$6.990"], ["Cargador", "$12.990"]].map(([n, p]) => (
+          <div key={n} style={{ background: "#151924", borderRadius: 14, padding: 8 }}>
+            <div style={{ height: 78, borderRadius: 10, background: "linear-gradient(160deg, #2a3040, #1b202c)", display: "grid", placeItems: "center" }}><Dibujo de={n} /></div>
             <p style={{ marginTop: 6, fontSize: 12 }}>{n}</p>
             <strong style={{ fontSize: 13 }}>{p}</strong>
           </div>

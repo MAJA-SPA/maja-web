@@ -5,8 +5,9 @@ Sitio de MAJA: apps y páginas web para contratistas mineros, mantenimiento indu
 ## Stack
 
 - **Next.js** (App Router) — una sola página estática.
-- **Portada 3D** — motor WebGL2 propio en `components/pixeles/` (sin librerías ni archivos 3D). `modelos.ts` arma la faena, la tienda y el celular con cubos; `motor.ts` los dibuja. Si el equipo no soporta WebGL2 se muestra el plano técnico (`PlantaViva.tsx`).
-- **Fondo vivo** — `components/Fondo.tsx` reparte objetos 3D (casco, taladro, llave, bolsa, notebook…) detrás de toda la página. `pixeles/objetos.ts` los modela y `pixeles/fondo.ts` los dibuja junto a las dunas y el polvo. Para mover, cambiar o agregar uno, edita la lista `ESCENA`.
+- **Portada** — toma de cine que avanza con el scroll. Son cuadros ya renderizados en Blender (`public/portada/d` computador, `m` celular, `hd` las tres paradas); `components/Hero.tsx` los pinta en un canvas.
+- **Piezas de estudio** — un objeto por sección (`public/piezas`), con dos tomas de luz cada uno. Se ponen con `<Pieza n="casco" />`.
+- **Línea de luz** — `components/LineaLuz.tsx` la dibuja por toda la página, desde la portada hasta el nombre MAJA.
 - **Lenis** (scroll suave) y **GSAP** (títulos, cuaderno y capturas), desactivados si el visitante prefiere menos movimiento.
 - **Supabase** — el formulario guarda las solicitudes en la tabla `contactos` del proyecto *Maja-Principal*. La web solo puede **insertar**, no leer.
 - **Vercel** — publicación automática con cada cambio en `main`.

@@ -5,8 +5,9 @@ import Cotizador from "@/components/Cotizador";
 import CuadernoApp from "@/components/CuadernoApp";
 import Demo from "@/components/Demo";
 import { MobileBar, WhatsAppFab } from "@/components/Extras";
-import Fondo from "@/components/Fondo";
 import Hero from "@/components/Hero";
+import LineaLuz from "@/components/LineaLuz";
+import Pieza from "@/components/Pieza";
 import Icon from "@/components/Icon";
 import Motion from "@/components/Motion";
 import { LogoGigante, PixelRail } from "@/components/Pixel";
@@ -67,7 +68,7 @@ const EQUIPO = [
 export default function Home() {
   return (
     <>
-    <Fondo />
+    <LineaLuz />
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqJsonLd(FAQ))} />
       <Motion />
@@ -84,11 +85,12 @@ export default function Home() {
 
       <Segmentos />
 
-      <section className="section campo lavanda" id="casos">
+      <section className="section campo" id="casos">
         <div className="wrap">
+          <Pieza n="bolsa" className="al-titulo" />
           <h2 className="h2">Ya funcionando en terreno</h2>
           <div className="caso-krishna">
-            <a className="caso-foto" href="https://krishna-closet.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Abrir el catálogo de Krishna Closet" data-pixelar="">
+            <a className="caso-foto" href="https://krishna-closet.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Abrir el catálogo de Krishna Closet" data-revelar="">
               <Image src="/casos/krishna-web.webp" alt="Catálogo web de Krishna Closet en un computador, con filtros por prenda y botón Mi pedido" width={1112} height={736} sizes="(max-width: 960px) 100vw, 760px" />
               <Image className="caso-cel" src="/casos/krishna-cel.webp" alt="" width={292} height={636} sizes="220px" />
             </a>
@@ -113,7 +115,7 @@ export default function Home() {
               <h3>Stylos Semica</h3>
               <p>Prototipo de agenda, abonos y gestión para una peluquería de Iquique. Fotos, nombres y valores son referenciales.</p>
             </div>
-            <div className="caso-foto" data-pixelar="">
+            <div className="caso-foto" data-revelar="">
               <Image src="/casos/stylos-web.webp" alt="Prototipo de la web de Stylos Semica, con reserva de hora y servicios" width={1112} height={736} sizes="(max-width: 960px) 100vw, 640px" />
               <Image className="caso-cel" src="/casos/stylos-cel.webp" alt="" width={292} height={636} sizes="200px" />
             </div>
@@ -129,9 +131,10 @@ export default function Home() {
 
       <section className="section" id="como">
         <div className="wrap">
+          <Pieza n="engranaje" className="al-titulo" />
           <h2 className="h2">De tu problema a tu app en 5 pasos</h2>
           <ol className="pasos">
-            {PASOS.map(([t, d]) => <li key={t}><i aria-hidden="true" /><h3>{t}</h3><p>{d}</p></li>)}
+            {PASOS.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}
           </ol>
         </div>
       </section>
@@ -143,6 +146,7 @@ export default function Home() {
             <p className="lead">Te acompañamos durante todo el desarrollo, con un plan de trabajo a tu medida, para que llegues a la entrega y a la defensa con un trabajo sólido.</p>
             <p className="lead"><strong>Acompañamiento, no reemplazo:</strong> la autoría es tuya. Nuestro rol es guiarte y elevar la calidad técnica de tu trabajo.</p>
             <a className="btn btn-ghost" href={linkWhatsApp(SOCIOS[0].wa, SOCIOS[0].corto, "Quiero asesoría para mi tesis")} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={18} /> Pedir asesoría por WhatsApp</a>
+            <Pieza n="birrete" className="bajo-titulo" />
           </div>
           <dl className="lista-xl">
             {TESIS.map(([t, d, ej]) => <div key={t}><dt>{t}</dt><dd>{d}<small>{ej}</small></dd></div>)}
@@ -152,6 +156,7 @@ export default function Home() {
 
       <section className="section" id="equipo">
         <div className="wrap">
+          <Pieza n="llave" className="al-titulo" />
           <h2 className="h2">Terreno e ingeniería, una misma forma de resolver</h2>
           <div className="equipo">
             {EQUIPO.map((p) => (
@@ -170,7 +175,10 @@ export default function Home() {
 
       <section className="section" id="preguntas">
         <div className="wrap dos">
-          <h2 className="h2 dos-fijo">Lo que nos preguntan antes de partir</h2>
+          <div className="dos-fijo">
+            <h2 className="h2">Lo que nos preguntan antes de partir</h2>
+            <Pieza n="burbuja" className="bajo-titulo" />
+          </div>
           <div>
             {FAQ.map(([q, a]) => <details className="faq" key={q}><summary>{q}</summary><p>{a}</p></details>)}
           </div>

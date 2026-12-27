@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/* El píxel cian del logo como firma de la web: arma el logo al cargar
-   y recorre un riel marcando en qué sección vas. */
+/* Logo de MAJA y riel lateral que marca en qué sección vas. */
 
 const LETRAS =
   "M426 68H398V150H426ZM56 188V122L99 165V107.49L64 68H28V188ZM178 68H142L107 107.49V165L150 122V188H178ZM250 125.6V68H242L194 188H224ZM258 68V125.6L284 188H314L266 68ZM500 125.6V68H492L444 188H474ZM508 68V125.6L534 188H564L516 68ZM362 160V128H334V188H426V160Z";
@@ -12,8 +11,8 @@ export function LogoMaja({ alto = 32 }: { alto?: number }) {
   return (
     <svg className="logo-px" viewBox="0 0 592 256" height={alto} width={(alto * 592) / 256} role="img" aria-label="MAJA">
       <path fill="#fff" fillRule="evenodd" d={LETRAS} />
-      <rect className="lp lp1" x="246" y="154" width="16" height="16" fill="#3EE6F5" />
-      <rect className="lp lp2" x="496" y="154" width="16" height="16" fill="#3EE6F5" />
+      <rect x="246" y="154" width="16" height="16" fill="#6FE3F1" />
+      <rect x="496" y="154" width="16" height="16" fill="#6FE3F1" />
     </svg>
   );
 }
@@ -23,8 +22,8 @@ export function LogoGigante() {
   return (
     <svg className="logo-xl" viewBox="28 68 536 120" aria-hidden="true">
       <path fillRule="evenodd" d={LETRAS} />
-      <rect x="246" y="154" width="16" height="16" fill="#3EE6F5" />
-      <rect x="496" y="154" width="16" height="16" fill="#3EE6F5" />
+      <rect x="246" y="154" width="16" height="16" fill="#6FE3F1" />
+      <rect x="496" y="154" width="16" height="16" fill="#6FE3F1" />
     </svg>
   );
 }
@@ -45,7 +44,6 @@ const SECCIONES = [
 ] as const;
 
 export function PixelRail() {
-  const px = useRef<HTMLSpanElement>(null);
   const riel = useRef<HTMLElement>(null);
   const [activa, setActiva] = useState("inicio");
   const [marcas, setMarcas] = useState<number[]>([]);
@@ -88,7 +86,6 @@ export function PixelRail() {
           <span>{nombre}</span>
         </a>
       ))}
-      <span className="rail-px" ref={px} aria-hidden="true" />
     </nav>
   );
 }

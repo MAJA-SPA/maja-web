@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Pieza from "./Pieza";
 import Pantalla, { type IdPantalla } from "./Pantallas";
 
 type Segmento = { tab: string; pantalla: IdPantalla; bajada: string; items: [string, string][] };
@@ -69,12 +70,13 @@ export default function Segmentos() {
   return (
     <section className="section" id="servicios">
       <div className="wrap">
+        <Pieza n="casco" className="al-titulo" />
         <h2 className="h2">¿Qué tipo de empresa eres?</h2>
         <div className="seg">
           <div className="seg-tabs" role="tablist" aria-label="Tipo de empresa" onKeyDown={teclas}>
             {SEGMENTOS.map((x, i) => (
               <button key={x.tab} ref={(el) => { tabs.current[i] = el; }} id={`seg-t${i}`} type="button" role="tab" aria-selected={i === n} aria-controls="seg-panel" tabIndex={i === n ? 0 : -1} onClick={() => setN(i)}>
-                <i aria-hidden="true" />{x.tab}
+                {x.tab}
               </button>
             ))}
           </div>
